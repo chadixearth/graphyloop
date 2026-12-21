@@ -6,14 +6,26 @@ bump may still change behaviour.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-21 — Workflow v4, Antigravity/Codex/Claude parity, hooks, MCP 2026-07-28 & SEO/AEO/GEO
+
+### Added
+- **Google Antigravity CLI / IDE (`--harness agy`)**: first-class native plugin installer (`~/.gemini/config/plugins/graphyloop/` with `plugin.json`, `mcp_config.json`, root-level camelCase protojson `hooks.json`, `rules/AGENTS.md` and deduplicated skills) plus prebuilt `integrations/antigravity/` bundle. Distinct detection avoids falsely flagging legacy Gemini CLI on Antigravity-only machines.
+- **Cross-harness deterministic hooks (`npx graphyloop hook <event>`)**: zero-dependency hook engine (`lib/hooks.mjs`) supporting Claude Code, Google Antigravity (`agy`), Gemini CLI and Codex — `SessionStart` recall + active wave injection, `PreToolUse` destructive shell / secret-exfiltration / `GRAPHYLOOP_LANE` file-ownership guard (never auto-approves under Auto Mode), and loop-guarded `Stop` proof gate. Wired into both `integrations/claude-code/hooks/hooks.json` and `integrations/antigravity/hooks.json`.
+- **MCP `2026-07-28` server upgrades (`lib/mcp.mjs`)**: negotiates up to `2026-07-28`, adds `resources/list` & `resources/read` (`graphyloop://state`, `graphyloop://memory/recent`, `graphyloop://workflow`, `graphyloop://skills/<name>/SKILL.md`), `prompts/list` & `prompts/get` (all 15 `chadi-*` commands), and `io.modelcontextprotocol/skills` bundled skills (`skills/list`, `skills/get`). `install-core.mjs` ships workflow/commands/authored skills beside `~/.graphyloop/mcp-server.mjs` so installed servers stay self-contained.
+- **Native Codex subagents & plugin (`--harness codex`, `integrations/codex/`)**: installs 26 `~/.codex/agents/*.toml` subagents with `sandbox_mode = "read-only"` (reviewers/scouts) or `"workspace-write"` (builders), plus `integrations/codex/` plugin bundle and `integrations/gemini-cli/gemini-extension.json`.
+- **Modern Claude Code subagent frontmatter**: emits `disallowedTools: Write, Edit` for read-only lanes, `maxTurns`, `memory: project` on lead/architect/security/reviewer agents, and `isolation: worktree` on server/test/deploy lanes (`chadi-integrator`, `chadi-test`, `chadi-devops`).
+- **BM25 + stemmed + file-indexed memory (`lib/engine.mjs`)**: zero-dependency BM25 scoring with suffix stemming, `--file` path boost, `supersedes` demotion/annotation, and `recentMemories()`.
+- **Workflow v4 & Skydive / live computer-use protocol**: updated `workflow/AGENTS.md` and `skills/graphyloop-workflow/SKILL.md` with hook-enforced guardrails, two-tier UI verification (Playwright/axe + live Skydive / computer-use / browser subagent), micro-checkpoints for voice steering & `/rewind`, and two-stage confirmation for irreversible UI actions.
+- **Multi-page SEO, AEO & GEO docs pipeline (`scripts/build-docs.mjs`, `scripts/geo-audit.mjs`)**: generates 16 static HTML pages + 16 companion Markdown mirrors (`index.md`), linked JSON-LD `@graph` + `TechArticle`/`BreadcrumbList`/`FAQPage`/`HowTo`, `llms-full.txt`, full `docs/sitemap.xml`, AI-crawler-welcoming `docs/robots.txt`, and self-hosted `docs/assets/social-preview.png` (verified 100/100 in CI).
+
 ### Changed
 - `publish.yml` creates the GitHub Release after npm and the MCP Registry
   succeed, titled and filled from the version's CHANGELOG section. It runs as a
   separate job, the only one with `contents: write`, and skips a release that
-  already exists. This was the last manual release step.
-- Docs: the 0.6.5 entry in *What's New*, the automated release steps, and the
-  update command (`npx graphyloop@latest update`; `install --force` wires every
-  tool on the machine).
+  already exists.
+- `package.json` `version` lifecycle runs both `build-integrations.mjs` and
+  `build-docs.mjs` automatically; CI verifies integrations, docs, `geo-audit`,
+  `agy`, Codex TOML agents, hooks, and MCP `2026-07-28` skills/prompts.
 
 ## [0.6.5] — 2026-11-02 — No lost writes on Windows
 
