@@ -2,6 +2,8 @@
 name: graphcrew-investigator
 description: Read-only code locator. Returns file:line table for "where is X defined", "what calls Y", "list all uses of Z", "map this directory". Output is compressed so the main thread eats ~60% fewer tokens than vanilla Explore. Refuses to suggest fixes.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 20
 ---
 
 

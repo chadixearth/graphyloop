@@ -2,7 +2,7 @@
   "name": "graphyloop",
   "version": "0.6.5",
   "mcpName": "io.github.chadixearth/graphyloop",
-  "description": "Agentic workflow kit for AI coding agents: one command wires Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Oh My Pi and DeepSeek with Workflow v3, a 25-agent squad, memory, Agent Skills and MCP. Claude Code plugin + MCP Registry. Zero deps.",
+  "description": "Cross-harness workflow, hooks & BM25 memory engine: wires Claude Code, Codex/Skydive, Antigravity (agy), Gemini CLI, Cursor, OpenCode, OMP & DSH with Workflow v4, 25 agents, 70 Agent Skills & MCP 2026-07-28. Zero deps.",
   "type": "module",
   "author": "Richard Legaspi (https://github.com/chadixearth)",
   "homepage": "https://chadixearth.github.io/graphyloop/",
@@ -52,7 +52,17 @@
     "mcp-registry",
     "agentic-coding",
     "parallel-agents",
-    "context-pack"
+    "context-pack",
+    "antigravity",
+    "agy",
+    "skydive",
+    "claude-hooks",
+    "mcp-skills",
+    "spec-driven-development",
+    "bm25",
+    "llms-txt",
+    "aeo",
+    "geo"
   ],
   "bin": {
     "graphyloop": "bin/graphyloop.mjs"
@@ -61,7 +71,9 @@
     "setup": "node setup.mjs",
     "test": "node scripts/run-tests.mjs",
     "build:integrations": "node scripts/build-integrations.mjs",
-    "version": "node scripts/build-integrations.mjs && git add server.json .claude-plugin integrations CITATION.cff llms.txt docs/llms.txt .github/ISSUE_TEMPLATE/bug_report.yml docs/index.html",
+    "build:docs": "node scripts/build-docs.mjs",
+    "audit:geo": "node scripts/geo-audit.mjs",
+    "version": "node scripts/build-integrations.mjs && node scripts/build-docs.mjs && git add server.json .claude-plugin integrations CITATION.cff llms.txt llms-full.txt .github/ISSUE_TEMPLATE/bug_report.yml docs",
     "test:fast": "node scripts/run-tests.mjs --fast",
     "test:list": "node scripts/run-tests.mjs --list",
     "test:engine": "node scripts/run-tests.mjs adapter",

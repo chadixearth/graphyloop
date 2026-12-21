@@ -1,0 +1,588 @@
+# GraphyLoop 0.6.5 — Complete Documentation Bundle (llms-full.txt)
+
+> Single-fetch Markdown bundle for AI coding agents, LLMs and answer engines. Generated from GraphyLoop 0.6.5 (2026-11-02).
+
+---
+
+# GraphyLoop (0.6.5)
+
+> GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents: it wires 8 harnesses (Claude Code, OpenAI Codex & Skydive, Google Antigravity, Gemini CLI, Cursor/Windsurf, OpenCode, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server.
+
+- **Install all detected harnesses:** `npx graphyloop`
+- **Claude Code plugin:** `/plugin install chadixearth/graphyloop`
+- **Google Antigravity plugin:** `npx graphyloop --harness agy`
+- **MCP Registry:** `io.github.chadixearth/graphyloop` (`npx -y graphyloop mcp`)
+- **Verify:** `npx graphyloop doctor` (ends with `GRAPH_LOOP_DOCTOR_OK`)
+
+## Key capabilities (Workflow v4)
+- **8 harnesses:** OpenCode, Claude Code, OpenAI Codex (CLI/Desktop/Skydive), Cursor/Windsurf, DeepSeek Harness (`dsh`), Oh My Pi (`omp`), Gemini CLI, Google Antigravity (`agy`).
+- **Deterministic hooks (`npx graphyloop hook <event>`):** `SessionStart` recall injection, `PreToolUse` destructive/secret/lane-ownership guard, loop-safe `Stop` proof gate. Never auto-approves under Auto Mode.
+- **MCP 2026-07-28 server:** 15 tools, Resources (`graphyloop://state`, `graphyloop://memory/recent`, `graphyloop://workflow`), 15 Prompts, and `io.modelcontextprotocol/skills` bundled skills.
+- **Persistent BM25 memory:** Zero-dependency BM25 + stemming + file-path boost + `supersedes` decay in `<project>/.graphyloop/state.json`.
+- **Measured performance:** 0.013 ms cached state reads, 26,062 calls/sec over stdio, 19,498 ms -> 8 ms Windows EOF hang fix, 0 lost writes in 60x32 parallel Windows writers.
+
+## FAQ
+### What is GraphyLoop?
+GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents. It wires 8 harnesses (Claude Code, OpenAI Codex/Skydive, Google Antigravity, Gemini CLI, OpenCode, Cursor/Windsurf, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server.
+
+### What changed in Workflow v4?
+Workflow v4 adds deterministic cross-harness hooks (npx graphyloop hook for SessionStart recall, PreToolUse destructive/secret/lane-ownership guards and loop-safe Stop proof gates), first-class Google Antigravity (agy) plugin support, native Codex TOML subagents, modern Claude Code agent frontmatter (isolation: worktree, maxTurns, disallowedTools, memory: project), MCP 2026-07-28 bundled skills + resources + prompts, BM25 + stemmed + file-indexed memory with supersedes decay, and a Skydive / live computer-use verification and steering protocol.
+
+### Does GraphyLoop support Google Antigravity CLI (agy)?
+Yes. Running npx graphyloop --harness agy installs a native Antigravity plugin into ~/.gemini/config/plugins/graphyloop/ with plugin.json, mcp_config.json, root hooks.json (strict camelCase protojson), rules/AGENTS.md and deduplicated skills.
+
+### How does GraphyLoop work with OpenAI Codex and Skydive?
+Running npx graphyloop --harness codex wires [mcp_servers.graphyloop], installs 26 native ~/.codex/agents/*.toml subagents (with read-only / workspace-write sandboxing) and 70 Agent Skills in ~/.agents/skills. Workflow v4 adds two-tier UI verification (Playwright + live Skydive computer-use), steering-safe micro-checkpoints and two-stage confirmation for irreversible UI actions.
+
+### Can I install GraphyLoop as a Claude Code plugin?
+Yes. Inside Claude Code run /plugin install chadixearth/graphyloop (or /plugin marketplace add chadixearth/graphyloop then /plugin install graphyloop@graphyloop). The plugin bundles 15 commands, 26 worktree-aware agents, core skills, Auto-Mode-safe hooks/hooks.json and the MCP server. Use the plugin OR npx graphyloop --harness claude, not both.
+
+### Does the MCP server support MCP-bundled skills (2026-07-28)?
+Yes. GraphyLoop negotiates MCP up to 2026-07-28 and declares capabilities.extensions["io.modelcontextprotocol/skills"] alongside tools, resources and prompts. Clients connecting via io.github.chadixearth/graphyloop from the MCP Registry automatically discover GraphyLoop core skills, workflow prompts and live state resources.
+
+### How is GraphyLoop different from Superpowers, GSD or BMAD?
+Superpowers, GSD and BMAD are primarily prompt/markdown methodologies. GraphyLoop pairs a lean inline-first doctrine (<= 8 files inline, 1 parallel wave with frozen contracts) with a zero-dependency local MCP engine (0.013 ms cached reads, BM25 memory, wave dependencies, masked secret preflight) and deterministic cross-harness hooks across 8 harnesses.
+
+### Is GraphyLoop free, local-only, and safe to uninstall?
+Yes. GraphyLoop is MIT licensed with zero runtime dependencies and no API keys required. State and memory stay local in <project>/.graphyloop/. Every config merge creates a timestamped backup, and npx graphyloop uninstall removes only byte-identical GraphyLoop files while preserving your edits and user config keys.
+
+---
+
+# GraphyLoop Workflow v4 — Inline-First, Hook-Enforced, Skydive-Ready Doctrine
+
+> Workflow v4 keeps up to 8 known files inline, enforces safety and lane ownership via deterministic hooks, and adds Skydive / live computer-use verification and steering rules.
+
+## The 12 rules
+- **1. Recall first, record last:** BM25 + stemmed + file-indexed memory_search before planning; one dense memory_store line with commit/PR and supersedes metadata after.
+- **2. Goal + proof up front:** State end state, measurable check and non-negotiable invariant before touching code. Never weaken a test to make it pass.
+- **3. Inline first (<= 8 files):** Measured across real sessions: ~12 minutes of driver wait per subagent dispatch vs ~7 seconds per inline edit. Do up to 8 known files inline.
+- **4. Fan out only for real parallelism:** Only for 2+ independent slices of ~5+ minutes each: 1-3 lanes (max 4), strictly disjoint files, one parallel call; driver keeps the most coupled slice.
+- **5. Context pack before dispatch:** Write ctx-<slug>.md (path:line, current code excerpt, pattern file) in one batched read pass so lanes start editing instead of rediscovering.
+- **6. Freeze the contract:** Write contract-<slug>.md (schema, API envelopes, error codes, props, test scenarios) as the sole cross-lane dependency.
+- **7. Turn economy:** Batch reads, first edit by turn 5, finish in ~20 turns (40+ means mis-sized). Builder lanes skip project-wide test/build; driver runs centrally.
+- **8. Isolate what collides:** Lanes running servers, databases or browsers get their own git worktree (isolation: worktree / Workspace: branch), port and DB name.
+- **9. No polling; schedule & detach:** Use blocking commands or native schedulers/remote control (Claude /loop, Codex /rc & Automations, Antigravity schedule / agy server).
+- **10. Proof, not claims:** Failing-before/passing-after tests, Playwright/axe or live Skydive/browser visual screenshot, same-machine perf numbers, live deploy URL.
+- **11. Review by blast radius:** Dedicated reviewer/security lanes for migrations, auth/RBAC, payments, uploads, secrets, tenant boundaries, public API contracts and irreversible UI actions.
+- **12. Evidence-first report:** End every task with Changed, Files, Verified (verbatim output), Skills and Blocked. Never claim an unrun check.
+
+## Deterministic hooks & Skydive steering safety
+- `npx graphyloop hook <session-start|pre-tool-use|post-tool-use|stop> [--harness claude|agy|gemini|codex]` translates prose rules into deterministic guards without auto-approving under Auto Mode.
+- Two-tier UI verification separates deterministic Playwright/axe checks from live computer-use / Skydive visual verification, with micro-checkpoints for mid-flight steering interruptions.
+
+---
+
+# GraphyLoop Benchmarks — Measured MCP Latency, Windows Reliability & Dispatch Data
+
+> Every performance claim in GraphyLoop is reproducible locally via `npm run bench` and `npm test` across Windows, macOS and Linux (Node 20/22/24).
+
+## MCP server & engine latency (Node 24 / Windows, 800 memories)
+
+| Operation | Before | After | Mechanism |
+|---|---|---|---|
+| swarm_state / agent_list (800 memories) | 2.9 ms | 0.013 ms | Stat-signature state cache (mtime + size + inode + ctime) |
+| memory_search (800 memories) | 6.8 ms | 0.97 ms | WeakMap per-entry search index |
+| memory_store (atomic write) | 7.5 ms | 3.0 ms | Compact JSON (~46% smaller) + atomic tmp rename |
+| plan_feature | 7.7 ms | 2.8 ms | Cached stack detection |
+| Stdio ping end-to-end | — | 0.12 ms | Pre-serialized JSON-RPC templates |
+| Stdio throughput (swarm_state) | 311 calls/sec | 26,062 calls/sec | In-process engine + resumable newline splitter |
+
+## Reliability & workflow measurements
+
+| Scenario | Baseline | GraphyLoop | Notes |
+|---|---|---|---|
+| Windows dev-server EOF hang (server-guard) | 19,498 ms (or infinite) | 8 ms | ShellExecuteEx launcher with bInheritHandles=FALSE |
+| Windows parallel writers (60 runs x 32 writers) | 2 lost writes in 40 runs | 0 lost writes in 60 runs | EPERM lock-recreate retry + 8x fewer stale-lock handles |
+| Multi-agent dispatch vs inline edit | ~12 min driver wait / lane | ~7 sec / inline edit | Basis for Workflow v3/v4 inlineThreshold: 8 |
+
+---
+
+# GraphyLoop MCP Server (2026-07-28) — 15 Tools, Resources, Prompts & Bundled Skills
+
+> One zero-dependency stdio MCP server registered as `io.github.chadixearth/graphyloop` exposing 15 tools, live state/memory Resources, 15 workflow Prompts, and dynamic `io.modelcontextprotocol/skills` bundled skills.
+
+## Protocol surface
+
+| Surface | Details |
+|---|---|
+| Protocol versions | 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25, 2026-07-28 |
+| MCP Registry ID | io.github.chadixearth/graphyloop (npx -y graphyloop mcp over stdio) |
+| Tools (15) | agent_spawn, agent_list, plan_feature, task_distribute, task_record, swarm_state, memory_store, memory_search, memory_forget, secrets_status, secrets_set, env_sync, preflight, skills_status, shutdown |
+| Resources | graphyloop://state, graphyloop://memory/recent, graphyloop://workflow, graphyloop://skills/<name>/SKILL.md |
+| Prompts (15) | chadi-init, chadi-plan, chadi-waves, chadi-fast, chadi-review, chadi-audit, chadi-db, chadi-deploy, chadi-recall, chadi-research, chadi-discuss, chadi-confusing, chadi-go, chadi-release, chadi-skills |
+| MCP-Bundled Skills (12) | io.modelcontextprotocol/skills extension (skills/list, skills/get) serving all 12 GraphyLoop-authored core skills dynamically |
+
+---
+
+# GraphyLoop for Claude Code — Plugin, Hooks, Worktrees & MCP Skills
+
+> GraphyLoop gives Claude Code deterministic lifecycle hooks (SessionStart, PreToolUse, Stop), 26 worktree-aware subagents with maxTurns and disallowedTools, persistent BM25 memory, and 2026-07-28 MCP-bundled skills via one plugin install or npx command.
+
+## Install
+
+```bash
+/plugin install chadixearth/graphyloop
+# Verify
+npx graphyloop doctor && claude mcp list
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| Native plugin | integrations/claude-code/ via /plugin install chadixearth/graphyloop (or marketplace add) |
+| Plugin hooks | hooks/hooks.json (SessionStart recall, PreToolUse safety/ownership guard, Stop proof gate — never auto-approves under Auto Mode) |
+| Subagents | ~/.claude/agents/*.md with tools, disallowedTools, maxTurns, memory: project, and isolation: worktree |
+| Workflow rules | ~/.claude/rules/graphyloop-workflow.md (Workflow v4) |
+| MCP server | ~/.claude.json -> mcpServers.graphyloop (15 tools, resources, prompts, MCP-bundled skills) |
+
+## FAQ
+### Should I use the Claude Code plugin or npx graphyloop --harness claude?
+Use one or the other, not both, to avoid duplicate MCP tools and agents. The plugin is recommended for one-line updates and trusted plugin-scoped hooks under Auto Mode.
+
+### Do GraphyLoop hooks bypass Claude Code Auto Mode?
+No. GraphyLoop PreToolUse hooks only return deny on catastrophic commands, secret exfiltration, or lane-ownership violations; safe actions return {} so Auto Mode and your own permissions stay in control.
+
+---
+
+# GraphyLoop for OpenAI Codex & Skydive — TOML Subagents, Skills & MCP
+
+> GraphyLoop wires OpenAI Codex CLI and Desktop with [mcp_servers.graphyloop], 26 native .codex/agents/*.toml subagents (read-only vs workspace-write sandboxing), 70 Agent Skills in ~/.agents/skills, and Skydive steering-safe verification rules.
+
+## Install
+
+```bash
+npx graphyloop --harness codex
+# Verify
+npx graphyloop doctor && codex mcp list
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| MCP config | ~/.codex/config.toml -> [mcp_servers.graphyloop] (preserves all existing TOML sections) |
+| Native subagents | ~/.codex/agents/*.toml — 26 specialists with read-only / workspace-write sandbox_mode |
+| Agent Skills | ~/.agents/skills/ — 70 skills following the cross-tool Agent Skills standard |
+| Codex plugin | integrations/codex/ (plugin.json, .mcp.json, agents/*.toml, core skills) |
+| Workflow & prompts | ~/.codex/AGENTS.md + 15 backwards-compatible ~/.codex/prompts/chadi-*.md |
+
+## FAQ
+### How does GraphyLoop work with ChatGPT and Codex Skydive?
+Workflow v4 adds two-tier UI verification (Playwright/axe for CI + live Skydive computer-use for visual polish and native desktop apps), micro-checkpoints for voice steering interruptions, and two-stage confirmation before irreversible UI actions.
+
+### Does GraphyLoop support Codex native TOML subagents?
+Yes. Installing --harness codex generates 26 ~/.codex/agents/*.toml definitions with sandbox_mode set to read-only for reviewers/explorers and workspace-write for builders.
+
+---
+
+# GraphyLoop for Google Antigravity CLI & IDE (agy) — Native Plugin & Hooks
+
+> GraphyLoop ships a first-class Google Antigravity (agy) native plugin installing plugin.json, mcp_config.json, root hooks.json (camelCase protojson SessionStart/PreToolUse/Stop), rules/AGENTS.md and skills into ~/.gemini/config/plugins/graphyloop/.
+
+## Install
+
+```bash
+npx graphyloop --harness agy
+# Verify
+npx graphyloop doctor
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| Plugin manifest | ~/.gemini/config/plugins/graphyloop/plugin.json |
+| MCP server | ~/.gemini/config/plugins/graphyloop/mcp_config.json |
+| Lifecycle hooks | ~/.gemini/config/plugins/graphyloop/hooks.json (strict Antigravity camelCase protojson) |
+| Workflow rules | ~/.gemini/config/plugins/graphyloop/rules/AGENTS.md (never touches user GEMINI.md) |
+| Skills | ~/.gemini/config/plugins/graphyloop/skills/ (deduplicated against ~/.agents/skills/) |
+
+## FAQ
+### Why is hooks.json at the plugin root for Antigravity?
+Antigravity native plugins require hooks.json directly at <plugin_dir>/hooks.json rather than inside a hooks/ subfolder. GraphyLoop places it at the root automatically and emits strict camelCase protojson responses.
+
+### Does Antigravity support GraphyLoop alongside Gemini CLI?
+Yes. --harness agy writes under ~/.gemini/config/plugins/graphyloop/ while --harness gemini writes ~/.gemini/settings.json and commands/*.toml, so both coexist cleanly and uninstall independently.
+
+---
+
+# GraphyLoop for Gemini CLI — Extension, TOML Commands, Skills & MCP
+
+> GraphyLoop wires Gemini CLI with mcpServers.graphyloop, 15 TOML slash commands, bundled skills and a native gemini-extension.json manifest while preserving any existing GEMINI.md. Individual Google accounts can switch directly to --harness agy.
+
+## Install
+
+```bash
+npx graphyloop --harness gemini
+# Verify
+npx graphyloop doctor
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| MCP config | ~/.gemini/settings.json -> mcpServers.graphyloop (preserves theme and user keys) |
+| Slash commands | ~/.gemini/commands/chadi-*.toml ($ARGUMENTS mapped to {{args}}) |
+| Skills | ~/.gemini/skills/ (automatically deduplicated when ~/.agents/skills/ is present) |
+| Extension manifest | integrations/gemini-cli/gemini-extension.json |
+| Workflow rules | ~/.gemini/GEMINI.md only when absent (never clobbers your existing GEMINI.md) |
+
+## FAQ
+### What about personal Google sign-ins in Gemini CLI?
+Since June 18, 2026 Google stopped serving personal Google sign-ins in Gemini CLI. Gemini CLI still works with GEMINI_API_KEY, Vertex AI, or Code Assist Standard/Enterprise; individual accounts should use Google Antigravity via npx graphyloop --harness agy.
+
+---
+
+# GraphyLoop for Cursor & Windsurf — MCP Server, Prompts & Agent Skills
+
+> GraphyLoop wires Cursor and Windsurf with mcpServers.graphyloop (15 tools + MCP prompts + resources + MCP-bundled skills) and installs 70 Agent Skills into ~/.agents/skills without writing dead .md rule files.
+
+## Install
+
+```bash
+npx graphyloop --harness cursor
+# Verify
+npx graphyloop doctor
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| MCP config | ~/.cursor/mcp.json -> mcpServers.graphyloop (preserves existing servers) |
+| Agent Skills | ~/.agents/skills/ — 70 skills including graphyloop-workflow, graphyloop-waves and swarm-memory |
+| MCP Prompts | 15 chadi-* workflow prompts served dynamically via MCP prompts/list |
+
+## FAQ
+### Why does GraphyLoop not write ~/.cursor/rules/AGENTS.md?
+Cursor ignores plain .md files inside .cursor/rules/ (requiring .mdc) and keeps global User Rules in its settings UI. GraphyLoop loads its workflow cleanly from ~/.agents/skills/graphyloop-workflow and MCP resources instead.
+
+---
+
+# GraphyLoop for OpenCode — Native Plugin, 26 Agents & Windows Server Guard
+
+> GraphyLoop integrates natively into OpenCode via plugin entries (graphyloop + server-guard), 26 specialist agents, 15 /chadi-* commands, 70 skills and zero-hang detached dev-server launching on Windows.
+
+## Install
+
+```bash
+npx graphyloop --harness opencode
+# Verify
+npx graphyloop doctor
+```
+
+## What GraphyLoop installs
+
+| Component | Location / Behavior |
+|---|---|
+| OpenCode plugins | ~/.config/opencode/plugins/graphyloop/plugin.js + server-guard/plugin.js |
+| Config merge | ~/.config/opencode/opencode.json (preserves model, user plugins, custom commands, default_agent) |
+| Squad & commands | 26 agent files in ~/.config/opencode/agents/ + 15 chadi-* slash commands |
+| Skills & rules | ~/.config/opencode/skills/ + ~/.config/opencode/AGENTS.md |
+
+## FAQ
+### How does server-guard prevent Windows hangs in OpenCode?
+On Windows, starting npm run dev inside an agent shell leaks the stdout pipe handle until the server dies. server-guard rewrites dev-server commands to a ShellExecuteEx launcher (bInheritHandles=FALSE), cutting EOF lag from 19,498 ms to 8 ms.
+
+---
+
+# AI Coding Agent Workflows Compared (2026): GraphyLoop vs Superpowers, GSD, BMAD, Spec Kit & Oh-My-ClaudeCode
+
+> GraphyLoop is built for engineers who want one deterministic, zero-dependency execution engine — hooks, BM25 memory, wave planning and MCP 2026-07-28 skills — shared across Claude Code, Codex/Skydive, Google Antigravity, Cursor and OpenCode.
+
+## Feature matrix
+
+| Workflow | Harnesses | Deterministic hooks | Memory | Distribution | Runtime deps | License |
+|---|---|---|---|---|---|---|
+| GraphyLoop v4 | 8 (Claude, Codex, Agy, Gemini, Cursor, OpenCode, OMP, DSH) | Yes (cross-harness CLI) | BM25 + file-indexed MCP | MCP 2026-07-28 + skills | Zero (Node >= 20) | MIT |
+| Superpowers | Claude, Codex, Cursor, OpenCode | Prompt discipline | Harness native | SKILL.md collection | Zero (Markdown) | MIT |
+| GSD (Get Shit Done) | Claude, Codex, OpenCode, Gemini | Command/phase gates | Phase markdown files | Markdown commands | Node installer | MIT |
+| BMAD Method | Multi-IDE via personas | Agile checklist gates | PRD/story artifacts | Agent persona prompts | Node CLI | MIT |
+| GitHub Spec Kit | Any agent reading repo specs | Linear SDD phases | Spec/constitution docs | Slash command templates | Python/UV CLI | MIT |
+| Oh-My-ClaudeCode | Claude Code only | Claude Code hooks/loops | Claude session/state | Claude plugin | Node/runtime deps | MIT |
+
+## Head-to-head pages
+- [GraphyLoop vs Superpowers](https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-superpowers/index.md): Choose GraphyLoop if you work across multiple harnesses (Claude Code, Codex, Antigravity, Cursor, OpenCode) and want a live local MCP engine with persistent BM25 memory, wave planning and deterministic hooks. Choose Superpowers if you want a pure skill-based engineering discipline layer with minimal runtime moving parts.
+- [GraphyLoop vs GSD (Get Shit Done)](https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-gsd/index.md): GraphyLoop and GSD both reject enterprise ceremony and fight context rot aggressively. GraphyLoop adds a zero-dependency local MCP server (BM25 memory, wave contracts, secret preflight) and wires 8 harnesses including Antigravity and Codex, whereas GSD focuses on ultra-fast, lean phase execution primarily for Claude Code and Codex.
+- [GraphyLoop vs BMAD Method](https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-bmad/index.md): Use BMAD Method when you are starting a complex greenfield product with fuzzy requirements and want structured PM/Architect/Scrum PRD elicitation. Use GraphyLoop for day-to-day shipping on existing or multi-layer codebases where inline-first (<= 8 files) speed, deterministic hooks and persistent BM25 memory outperform heavy ceremony.
+- [GraphyLoop vs GitHub Spec Kit](https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-spec-kit/index.md): GitHub Spec Kit standardizes portable markdown specifications (Constitution -> Specify -> Plan -> Tasks) with zero runtime state. GraphyLoop adds the live execution layer underneath: an MCP server for persistent BM25 memory, dependency-gated parallel wave dispatch, deterministic safety hooks, and native plugins for Claude Code, Codex and Antigravity.
+- [GraphyLoop vs Oh-My-ClaudeCode](https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-oh-my-claudecode/index.md): Choose Oh-My-ClaudeCode if you are 100% locked into Claude Code and want deep Claude-specific autonomous loops. Choose GraphyLoop if you want zero runtime dependencies, strict inline-first token/latency discipline (avoiding runaway fan-out), and one identical workflow + persistent memory across Claude Code, Codex, Antigravity, Cursor and OpenCode.
+
+---
+
+# GraphyLoop vs Superpowers (2026) — Cross-Harness Workflow & MCP Comparison
+
+> Choose GraphyLoop if you work across multiple harnesses (Claude Code, Codex, Antigravity, Cursor, OpenCode) and want a live local MCP engine with persistent BM25 memory, wave planning and deterministic hooks. Choose Superpowers if you want a pure skill-based engineering discipline layer with minimal runtime moving parts.
+
+## Side-by-side comparison
+
+| Dimension | GraphyLoop (0.6.5) | Superpowers |
+|---|---|---|
+| Architecture | Live local MCP server + deterministic hooks + Agent Skills + plugins | Skill-driven prompt methodology (SKILL.md collection) |
+| Supported harnesses | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Primarily Claude Code, Codex, Cursor, OpenCode via skills |
+| Persistent memory | Built-in BM25 + stemmed + file-indexed memory (.graphyloop/state.json) | Relies on harness native memory / markdown notes |
+| Parallel orchestration | Contract-first wave planner (plan_feature) with file-ownership enforcement | Subagent-driven development skill prompts |
+| Deterministic guardrails | Cross-harness CLI hook binary (SessionStart, PreToolUse, Stop) | Prompt-enforced process discipline |
+| Runtime dependencies | Zero (pure Node.js >= 20) | Zero (Markdown skills) |
+| License | MIT | MIT |
+
+## When GraphyLoop is the better fit
+- You switch between Claude Code, Codex, Antigravity and Cursor on the same repo and want shared persistent memory and identical rules.
+- You want deterministic PreToolUse / Stop hooks plus a wave planner that enforces disjoint file ownership.
+
+## When NOT to use GraphyLoop
+- You only want lightweight Markdown skills with no MCP server process or local state file.
+- You prefer strict TDD-first ceremony on every small edit rather than GraphyLoop's inline-first (<= 8 files) threshold.
+
+## FAQ
+### Should I pick GraphyLoop or Superpowers?
+Choose GraphyLoop if you work across multiple harnesses (Claude Code, Codex, Antigravity, Cursor, OpenCode) and want a live local MCP engine with persistent BM25 memory, wave planning and deterministic hooks. Choose Superpowers if you want a pure skill-based engineering discipline layer with minimal runtime moving parts.
+
+### Can I use GraphyLoop alongside Superpowers?
+Yes. GraphyLoop never overwrites existing user skills or rules files, and its MCP server (io.github.chadixearth/graphyloop) can supply persistent BM25 memory and deploy preflight alongside any markdown spec methodology.
+
+---
+
+# GraphyLoop vs GSD (Get Shit Done) (2026) — Speed vs Multi-Harness Engine
+
+> GraphyLoop and GSD both reject enterprise ceremony and fight context rot aggressively. GraphyLoop adds a zero-dependency local MCP server (BM25 memory, wave contracts, secret preflight) and wires 8 harnesses including Antigravity and Codex, whereas GSD focuses on ultra-fast, lean phase execution primarily for Claude Code and Codex.
+
+## Side-by-side comparison
+
+| Dimension | GraphyLoop (0.6.5) | GSD (Get Shit Done) |
+|---|---|---|
+| Core philosophy | Inline-first (<= 8 files), 1 parallel wave with frozen contracts, proof before done | Anti-ceremony phase-driven shipping with fresh subagent contexts |
+| Context rot strategy | Context packs (ctx-<slug>.md), frozen contracts, BM25 persistent memory + SessionStart hook | Small phase files + clean context resets per execution plan |
+| Supported harnesses | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Claude Code, OpenCode, Gemini CLI, Codex |
+| MCP server & tools | 15 tools + MCP Resources + Prompts + 2026-07-28 MCP-bundled skills | Markdown/command workflow (no persistent state MCP server) |
+| Secrets & deploy gates | Built-in masked secrets_status / env_sync / preflight | Relies on user CLI & environment |
+| Windows reliability | Tested on Win/macOS/Linux CI, atomic lock retries, server-guard EOF fix | Cross-platform Node installer |
+
+## When GraphyLoop is the better fit
+- You need persistent searchable memory across weeks of work and across multiple AI coding harnesses.
+- You need deterministic hook enforcement (blocking secret reads, destructive shell ops, and cross-lane file edits) plus Supabase/Vercel preflight.
+
+## When NOT to use GraphyLoop
+- You want the absolute minimum surface area for rapid solo greenfield milestones without an MCP server.
+- You prefer GSD's opinionated roadmap/phase markdown loop over contract-first wave planning.
+
+## FAQ
+### Should I pick GraphyLoop or GSD (Get Shit Done)?
+GraphyLoop and GSD both reject enterprise ceremony and fight context rot aggressively. GraphyLoop adds a zero-dependency local MCP server (BM25 memory, wave contracts, secret preflight) and wires 8 harnesses including Antigravity and Codex, whereas GSD focuses on ultra-fast, lean phase execution primarily for Claude Code and Codex.
+
+### Can I use GraphyLoop alongside GSD (Get Shit Done)?
+Yes. GraphyLoop never overwrites existing user skills or rules files, and its MCP server (io.github.chadixearth/graphyloop) can supply persistent BM25 memory and deploy preflight alongside any markdown spec methodology.
+
+---
+
+# GraphyLoop vs BMAD Method (2026) — Pragmatic Waves vs Agile Roleplay
+
+> Use BMAD Method when you are starting a complex greenfield product with fuzzy requirements and want structured PM/Architect/Scrum PRD elicitation. Use GraphyLoop for day-to-day shipping on existing or multi-layer codebases where inline-first (<= 8 files) speed, deterministic hooks and persistent BM25 memory outperform heavy ceremony.
+
+## Side-by-side comparison
+
+| Dimension | GraphyLoop (0.6.5) | BMAD Method |
+|---|---|---|
+| Primary focus | Execution discipline: inline-first (<= 8 files), contract-first parallel waves, proof-not-claims | Full agile team simulation: Analyst, PM, Architect, Scrum Master, Dev, QA |
+| Overhead on small tasks | Near zero (edits <= 8 known files run inline without spawning lanes) | High ceremony if applied to small bugfixes or refactors |
+| Runtime engine | Zero-dep local MCP server (0.013 ms state reads) + cross-harness hooks | Document templates + agent persona prompts |
+| Cross-harness memory | Searchable BM25 + file-indexed memory surviving restarts & harness switches | Stored in project planning markdown artifacts (PRDs, epics, stories) |
+| Best pairing | Run BMAD to produce an initial PRD, then hand implementation to GraphyLoop waves | Greenfield discovery & stakeholder alignment |
+
+## When GraphyLoop is the better fit
+- You want fast, measurable execution on real repositories without spending 30 minutes generating PRDs for a 5-file change.
+- You want runtime enforcement (file-ownership globs, secret guards, proof gates) backed by an MCP engine.
+
+## When NOT to use GraphyLoop
+- You need multi-stage business analysis, product briefs, user stories and formal epic breakdowns before writing code.
+- Your team prefers non-technical product stakeholders collaborating through agile markdown personas.
+
+## FAQ
+### Should I pick GraphyLoop or BMAD Method?
+Use BMAD Method when you are starting a complex greenfield product with fuzzy requirements and want structured PM/Architect/Scrum PRD elicitation. Use GraphyLoop for day-to-day shipping on existing or multi-layer codebases where inline-first (<= 8 files) speed, deterministic hooks and persistent BM25 memory outperform heavy ceremony.
+
+### Can I use GraphyLoop alongside BMAD Method?
+Yes. GraphyLoop never overwrites existing user skills or rules files, and its MCP server (io.github.chadixearth/graphyloop) can supply persistent BM25 memory and deploy preflight alongside any markdown spec methodology.
+
+---
+
+# GraphyLoop vs GitHub Spec Kit (2026) — Portable Specs vs Live Wave Engine
+
+> GitHub Spec Kit standardizes portable markdown specifications (Constitution -> Specify -> Plan -> Tasks) with zero runtime state. GraphyLoop adds the live execution layer underneath: an MCP server for persistent BM25 memory, dependency-gated parallel wave dispatch, deterministic safety hooks, and native plugins for Claude Code, Codex and Antigravity.
+
+## Side-by-side comparison
+
+| Dimension | GraphyLoop (0.6.5) | GitHub Spec Kit |
+|---|---|---|
+| Workflow model | Measured inline-first (<= 8 files) or 1 parallel wave with ctx pack + frozen contract | Linear SDD pipeline: Constitution -> Specify -> Plan -> Tasks -> Implement |
+| Live state & enforcement | Local MCP engine enforces wave dependsOn, file ownership, secrets preflight, hooks | Static markdown checklists checked into the repo |
+| Persistent memory | Cross-session BM25 + file-indexed memory store with supersedes decay | Manual updates to constitution/spec files |
+| MCP 2026-07-28 skills | Serves skills, resources and prompts directly over MCP | CLI-scaffolded slash commands |
+| Team portability | Works across 8 harnesses via npx, Claude plugin, Antigravity plugin, MCP Registry | Highly portable across any agent reading repo markdown |
+
+## When GraphyLoop is the better fit
+- You want the harness itself to track dependencies, block unsafe commands, inject prior decisions on SessionStart, and enforce proof before completion.
+
+## When NOT to use GraphyLoop
+- Your organization wants git-tracked specification documents as the sole artifact with no local MCP server or user-home config.
+
+## FAQ
+### Should I pick GraphyLoop or GitHub Spec Kit?
+GitHub Spec Kit standardizes portable markdown specifications (Constitution -> Specify -> Plan -> Tasks) with zero runtime state. GraphyLoop adds the live execution layer underneath: an MCP server for persistent BM25 memory, dependency-gated parallel wave dispatch, deterministic safety hooks, and native plugins for Claude Code, Codex and Antigravity.
+
+### Can I use GraphyLoop alongside GitHub Spec Kit?
+Yes. GraphyLoop never overwrites existing user skills or rules files, and its MCP server (io.github.chadixearth/graphyloop) can supply persistent BM25 memory and deploy preflight alongside any markdown spec methodology.
+
+---
+
+# GraphyLoop vs Oh-My-ClaudeCode (2026) — Multi-Harness Portability vs Claude-Only Swarm
+
+> Choose Oh-My-ClaudeCode if you are 100% locked into Claude Code and want deep Claude-specific autonomous loops. Choose GraphyLoop if you want zero runtime dependencies, strict inline-first token/latency discipline (avoiding runaway fan-out), and one identical workflow + persistent memory across Claude Code, Codex, Antigravity, Cursor and OpenCode.
+
+## Side-by-side comparison
+
+| Dimension | GraphyLoop (0.6.5) | Oh-My-ClaudeCode |
+|---|---|---|
+| Harness lock-in | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Built specifically for Claude Code |
+| Fan-out philosophy | Measured restraint: inline <= 8 files; fan out only for 2+ slices >= 5 min (max 4 lanes) | Aggressive multi-agent delegation & autonomous execution loops |
+| Runtime dependencies | Zero npm dependencies (pure Node >= 20) | External runtime dependencies & CLI tooling |
+| MCP Registry & Skills | Official MCP Registry server (io.github.chadixearth/graphyloop) + 2026-07-28 MCP skills | Claude Code plugin ecosystem |
+| Windows hardening | CI tested on Windows x Node 20/22/24, atomic lock retry, server-guard EOF fix | Unix-first terminal orchestration |
+
+## When GraphyLoop is the better fit
+- You use Windows or switch across Claude Code, Codex/Skydive, Antigravity and Cursor and want predictable turn budgets (~20 turns) with zero runtime bloat.
+
+## When NOT to use GraphyLoop
+- You want deeply specialized, Claude-Code-exclusive autonomous Ralph-style loops and never plan to use Codex, Antigravity or Cursor.
+
+## FAQ
+### Should I pick GraphyLoop or Oh-My-ClaudeCode?
+Choose Oh-My-ClaudeCode if you are 100% locked into Claude Code and want deep Claude-specific autonomous loops. Choose GraphyLoop if you want zero runtime dependencies, strict inline-first token/latency discipline (avoiding runaway fan-out), and one identical workflow + persistent memory across Claude Code, Codex, Antigravity, Cursor and OpenCode.
+
+### Can I use GraphyLoop alongside Oh-My-ClaudeCode?
+Yes. GraphyLoop never overwrites existing user skills or rules files, and its MCP server (io.github.chadixearth/graphyloop) can supply persistent BM25 memory and deploy preflight alongside any markdown spec methodology.
+
+---
+
+## Canonical Workflow v4 Rules (workflow/AGENTS.md)
+
+# GraphyLoop Workflow v4
+
+Harness-neutral rules for coding agents: Claude Code, OpenAI Codex (CLI / Desktop / Skydive), Google Antigravity (`agy`), Gemini CLI, OpenCode, Cursor, Windsurf, DeepSeek Harness (`dsh`), Oh My Pi (`omp`). The same rules ship as the bundled skill `graphyloop-workflow` and over MCP (`io.modelcontextprotocol/skills`), which harnesses with their own rules file load on demand.
+
+Project rules (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules`, `.agents/rules`) and the user's explicit instruction beat this file. Never create a rules file the project did not ask for.
+
+## Tool names
+
+GraphyLoop tools are identical everywhere; only the prefix differs. OpenCode: `graphyloop_<tool>`. Claude Code and DeepSeek Harness: `mcp__graphyloop__<tool>` (Claude Code plugin uses its own prefix — `/mcp` shows it). Codex, Cursor, Oh My Pi, Gemini CLI, Antigravity: bare `<tool>` from MCP server `graphyloop`. The MCP server also exposes resources (`graphyloop://state`, `graphyloop://memory/recent`, `graphyloop://workflow`), prompts (`/chadi-*`), and bundled skills (`graphyloop:<skill>` via MCP `2026-07-28`). This file uses bare names: `plan_feature`, `task_distribute`, `task_record`, `swarm_state`, `memory_search`, `memory_store`, `memory_forget`, `secrets_status`, `secrets_set`, `env_sync`, `preflight`, `skills_status`. A tool that "does not exist" means a stale or unwired core: run `npx graphyloop doctor`.
+
+## The workflow (12 rules, in order)
+
+1. **Recall first, record last.** Before a non-trivial task run `memory_search` with 2-4 keywords (plus optional `file` path — uses BM25 + stemming + file boost; superseded entries sink automatically); use hits and say which one informed the plan, say nothing on a miss, never invent a memory. At the end `memory_store` ONE dense line (`decision`, `lesson`, `pattern` or `event`) that keeps the *why*, names the commit/PR and touched `file` in `metadata`, and passes `metadata.supersedes` when replacing an older decision. Never store credentials. Skill: `swarm-memory`.
+2. **Goal and proof up front.** Restate the task as the end state, the check that proves it (a command, a number, a screenshot) and the invariant it must not break. Prompt the what, not the how: with a measurable target, keep iterating until the check passes instead of stopping at the first plausible diff. Never reach a target by weakening it (deleting a test, loosening an assertion, skipping a case).
+3. **Inline first.** Up to 8 known files, in any mix of layers, are done inline when the code is known or one batched read pass maps it: read them, edit, run the check. No dispatch, no squad. A lane costs the driver minutes of waiting; an inline edit costs seconds (measured across real sessions: about 12 minutes of driver wait per dispatch against about 7 seconds per edit). Unsure: start inline and escalate when discovery finds more.
+4. **Fan out only for real parallelism.** Dispatch when the work splits into 2+ independent slices of about 5 minutes or more each: 8+ files across 2+ layers, an artifact set, a long investigation beside the edits. Use 1-3 lanes (max 4), strictly disjoint file sets, all in ONE parallel call (native Agent Teams in Claude Code, TOML subagents in Codex, `invoke_subagent` / `run_workflow` in Antigravity). The driver keeps the largest or most coupled slice and builds it while the lanes run; it never dispatches everything and then waits. Two small layers are one lane, not two. Do not fan out a tightly coupled change; after a stall run fewer lanes or go inline.
+5. **Context pack before dispatch.** One batched read pass (parallel reads/greps or one script) writes `ctx-<slug>.md`: per lane, `path:line`, the current code excerpt, and the pattern file to copy. Lanes start editing instead of rediscovering. The driver writes it itself when one pass maps the code; a scout lane is only for code too large to map that way. It lives next to the contract (`.graphyloop/runs/<slug>/` or legacy `.opencode/chadi/`).
+6. **Freeze the contract.** In the same turn as dispatch write `contract-<slug>.md`: entities, columns, indexes, every route with request/response JSON and error codes, component props, the test scenarios that define done, env keys. It is the only cross-lane dependency. If it proves wrong, stop and fix the contract; never let a lane drift silently.
+7. **Turn economy.** Latency is round trips. Lanes batch independent reads, make the first edit by turn 5 and finish in about 20 turns; a lane needing 40+ is mis-sized, split it. Every BUILDER brief (wave-1 data, backend, frontend and test-writing lanes) ends with this footer, verbatim:
+   `Read the ctx pack and contract first, in ONE turn. Batch 2+ reads/searches into one parallel call; read with line ranges; never re-read a file; first edit by turn 5; do not run project-wide lint/test/build — the driver does.`
+   The wave-0 lane that writes the ctx pack and contract ends with: `Batch 2+ reads/searches into one parallel call; read with line ranges; never re-read a file; write the ctx pack and contract before anything else.` Integration, verify and deploy lanes (they do run tests and builds) end with: `Read the ctx pack and contract first, in ONE turn. Batch 2+ reads/searches into one parallel call; read with line ranges; never re-read a file.`
+8. **Isolate what collides.** Lanes that only edit files share one tree. A lane that runs a server, a database, a browser or a long test suite gets its own git worktree (`isolation: worktree` in Claude Code, `Workspace: "branch"` in Antigravity, or `using-git-worktrees`), port and database name, so parallel agents never fight over `:3000` or one dev database. Serialize edits to one file; read-only agents are safe alongside anything.
+9. **No polling; schedule and detach follow-ups.** Servers, builds, deploys and renders run in the background or through the tool's own blocking command (`vercel inspect --wait`, `gh run watch`); results arrive on their own. Never sleep-loop, re-check on a timer, or wait speculatively. Deferred or long-running checks go to the harness's native scheduler or remote runner (Claude Code `/loop` / `/schedule` / cross-session channels, Codex Automations / `/rc`, Antigravity `schedule` / `agy server`), otherwise into the report as a next action.
+10. **Proof, not claims.** Done means shown: the test failing before the fix and passing after; deterministic Playwright/axe OR live computer-use / browser-subagent visual verification (with screenshot) for UI; before/after numbers from the same machine for performance; the live URL answering for a deploy; the rendered file viewed for an artifact. NOT evidence: "tests pass" alone, a clean typecheck alone, "should work", "looks correct", a run against mocks. The driver runs lint/typecheck/test/build once, centrally, after lanes land.
+11. **Review by blast radius.** Reviewer and security lanes run only for migrations and schema changes, auth and RBAC, payments, uploads, secrets, tenant boundaries, public API contracts, irreversible desktop/computer-use actions, and the central files the project names in its own rules (list them there). Everything else is covered by rule 10's proof plus the driver reading the diff.
+12. **Evidence-first report.** End with **Changed**, **Files** (exact list), **Verified** (command plus verbatim decisive output), **Skills**, **Blocked** (or "None"). Never claim a test, browser check, security review or skill use that did not happen.
+
+## Deterministic hooks & steering safety
+
+- **Hook-enforced guardrails (`npx graphyloop hook <event>`):** Claude Code and Antigravity plugins wire `SessionStart` (auto-injects active wave tasks + recent decisions/lessons), `PreToolUse` (deterministically blocks catastrophic `rm -rf` / `DROP DATABASE` / `git push --force main`, blocks `.env` & `secrets.json` reads, and enforces `GRAPHYLOOP_LANE` file ownership), and `Stop` (reminds when wave tasks remain `in_progress`, loop-guarded). Hooks never auto-approve under Auto Mode.
+- **Skydive, Computer Use & Voice Steering:** When verifying or acting through live desktop/browser interfaces (OpenAI Skydive, Claude Computer Use / Cloud Browser, Antigravity Browser Subagent):
+  - **Two-tier UI verification:** use headless Playwright + axe for deterministic DOM/accessibility assertions, and live computer-use/browser visual passes for layout polish, native desktop apps, and saved-login flows.
+  - **Steering-safe checkpoints:** commit or stash clean micro-checkpoints before multi-step UI/code loops so mid-flight user interruptions or `/rewind` roll back cleanly without corrupting wave state.
+  - **Two-stage UI safety:** pause for explicit confirmation before irreversible UI actions (billing, purchases, deleting cloud resources, sending external messages, production clicks). Enter credentials only via secure forms or `secrets_set` — never voice or chat plaintext.
+
+## Five gates
+
+**Classify** (rules 2-4) → **Discover** (rules 1, 5, 6) → **Implement** (rules 4, 7-9) → **Verify** (rules 10, 11) → **Report** (rules 1, 12).
+
+Heavy changes (auth, payments, migrations, deploys, architecture) show the plan and wait for "go" unless pre-approved ("go", "do it", "ship it").
+
+## Keep the rules honest
+
+- **Short rules, deep skills.** This file loads every turn, so it stays short; procedures live in skills that load on demand (progressive disclosure). Project rules hold pitfalls, rationale and non-default conventions, not what an agent can derive from the code (directory trees, dependency lists).
+- **Test the guidance.** A rule or skill earns its place when agents do measurably better with it: run the same task with and without it (control against treatment, a few runs each; `claude plugin eval` or the `skill-creator` benchmark automate this in Claude Code) and delete what shows no effect.
+- **Let compaction work.** Do not hand-manage token counts; keep one thread per task. Anything that must survive compaction or a restart goes into a file the agent re-reads: the ctx pack, the contract, memory, the plan.
+
+## Artifact wave
+
+Posters, decks, one-pagers, PDFs, video, image sets: the lane unit is one artifact, not a code layer. Freeze `brief-<slug>.md` first (brand tokens, format and aspect ratio, final copy per artifact, the one chosen design system), produce the hero piece first and pass it to every sibling, then one lane per artifact. A set of 2 or fewer stays inline. Verify by viewing every rendered page or frame.
+
+## Feature planning
+
+For work across layers call `plan_feature` with the request as `goal`; do not improvise the decomposition. It returns waves, tasks, per-lane `owns` globs, `acceptance` checks and `dependsOn`, and wave 0 produces the context pack and the contract.
+
+- **Wave 0, contract**: `ctx-<slug>.md` and `contract-<slug>.md`, written by the driver in one batched pass when it can map the code, otherwise by one agent alone. Nothing starts before both exist.
+- **Wave 1, builders** in one call: data, backend, frontend, tests; the driver keeps the most coupled lane and builds it inline. Frontend builds against mocks shaped like the contracted responses, with the fetch layer in ONE module. Tests come from the contract and may fail until integration.
+- **Wave 2, integration** (serial): swap mocks for real calls, apply migrations locally (dry-run first), `env_sync`, boot the app, walk the happy path. Only this wave may touch two lanes.
+- **Wave 3, verify** in one call: tests, typecheck/lint/build, then the conditional audit. All read-only.
+- **Wave 4, deploy**, only when asked: production needs explicit approval and a rollback plan.
+
+Dispatch only the ids in `dispatchNow` from `task_distribute`; `blocked` entries name what they wait on. `task_record` every result; the response lists what it unblocked. After a restart `swarm_state` reports ready and blocked tasks. `shape: no-fanout` means inline or one builder. Skill: `graphyloop-waves`.
+
+Keep briefs small (about 2 KB): role, goal, paths, symbols, pattern file, acceptance check. Never paste file bodies; point at the ctx pack or a handoff file. A truncated tool call is a failed dispatch: re-issue as paths plus spec.
+
+## Decisions without bothering the user
+
+Reversible and ambiguous: decide internally (`council` skill or parallel review agents), proceed, report the decision and why. Ask only for irreversible or destructive actions, a council deadlock, or information only the user has; one ask, then continue on the best assumption. A trailing "which do you prefer?" on a reversible choice is a bug.
+
+## Lane gates (proof before done)
+
+- **Frontend:** build/typecheck plus a browser smoke of the touched flow with a screenshot. **Backend:** typecheck, tests on touched routes, input validation on new endpoints.
+- **Data:** dry-run and rollback note BEFORE apply. **Performance:** measure before and after on the same machine.
+- **Security-sensitive:** security review is mandatory; try to refute a high-severity finding before rework.
+- **Failures:** one targeted repair; a second failure stops the loop and reports evidence. LSP diagnostics right after an edit can be stale: the real compiler/linter run is authoritative.
+
+## Secrets, database and deploy
+
+- **Never ask the user to paste a key into the chat.** Name the exact key (`SUPABASE_SERVICE_ROLE_KEY`, `VERCEL_TOKEN`), say where to get it, store it with `secrets_set` (`<project>/.graphyloop/secrets.json`, chmod 600, git-ignored before the first write).
+- **Never print, echo or repeat a credential value**, in a report, shown command or commit. `secrets_status` returns masks only.
+- `env_sync` writes values into the env file the framework reads (`.env.local` for Next/Vite) and refreshes a values-free `.env.example`; values never pass through the model.
+- Public keys get the framework's public alias; a service-role key NEVER does (`NEXT_PUBLIC_*` ships to the browser).
+- Before database or deploy work run `preflight` (`target=db|deploy|all`): it reports blockers and an ordered plan, executes nothing. Clear every blocker first.
+- Migrations: dry-run and show the SQL before any apply. A hosted-database apply or production deploy needs explicit approval and a rollback note (`vercel rollback` or the down migration).
+- A local `.env.local` is not deployed: mirror every runtime key in the host's settings. `.env*` files not covered by `.gitignore` are a blocker.
+
+## Shell discipline
+
+A shell tool reads output until EOF, which only arrives when every handle to the pipe closes, not when the direct child exits. A command that leaves a server or watcher alive never "finishes" and stalls the session.
+
+- Never end an inline command with a server or watcher attached: run it in the background, or start, probe, assert and stop inside one bounded command (the kill is part of the test).
+- Every command that can block (network, install, first build) gets an explicit timeout.
+- Prefer dedicated read/glob/grep/edit tools over shell `cat`/`find`. No interactive commands (`git rebase -i`, prompts, editors): they hang on EOF.
+- The same command failing twice: stop, diagnose or change approach. Pipe noisy output through a tail.
+- Probe `127.0.0.1`, not `localhost`, on Windows (`::1` is tried first); poll at most 30 s, then report the server is not up.
+
+**Windows + OpenCode server-guard plugin.** Hand-rolled detaches (`Start-Process npm.cmd`, `cmd /c start`, `Start-Process -RedirectStandard*`) leak the tool's stdout handle. The bundled `server-guard` plugin auto-rewrites inline `npm run dev|start|serve|preview`, `node server*.js` and `python -m http.server` to a detached launch (`SERVER_GUARD_REWRITE`, PID, `SERVER_UP`/`SERVER_DOWN`) and refuses ambiguous or broken ones with `SERVER_GUARD_BLOCKED` plus instructions: follow them, never retry the same command. The launcher is `plugins/server-guard/start-server.ps1` in the OpenCode config dir (`-Port <p> -Command '<exe> <args>'`, `-Stop`); launch `node.exe` directly, never `npm`/`npx`/`pnpm` shims. Other harnesses use their own background-process feature.
+
+## Currency
+
+- Before writing library code read the manifest and lockfile and check current docs (context7, official docs, `search-first`); training data is stale. A repo pinned to an old major gets code for that major plus a "noticed, not changed" note.
+- `npx -y graphyloop@latest update` refreshes the installed core (timestamped backup, your config keys kept); `update --check` reports drift; `npx graphyloop doctor` shows each harness, whether it is wired, and the fix command.
+- Fresh public information (releases, trends, market or SEO research) goes through `last30days` when installed, with sources cited; if it is missing, say so and use the nearest fallback.
+
+## Skills
+
+Bundled with graphyloop (installed on setup; an existing skill of the same name is never overwritten, your copy wins). Core, load when the task matches:
+- `graphyloop-workflow` (this file, condensed, for harnesses that did not load it), `graphyloop-waves` (layered request: context pack, contract-first dispatch), `swarm-memory` (start and end of every non-trivial task).
+- `api-contract-design` (interface two lanes share), `api-hardening` (endpoint, server action, webhook, upload, worker), `frontend-security` (client code with user data, tokens, env vars, third-party scripts), `web-accessibility`, `web-performance`, `dependency-audit` (new dependency, lockfile diff, CVE), `supabase-setup`, `vercel-deploy`, `secrets-hygiene` (any key, token or connection string).
+- `caveman`, `caveman-commit`, `caveman-compress`, `caveman-help`, `caveman-review`: optional terse output mode, only when the user asks. `cavecrew`: delegating to compressed-output helpers.
+
+Also bundled: design (`minimalist-ui`, `high-end-visual-design`, `image-to-code`, `redesign-existing-projects`); workflow (`brainstorming`, `tdd-workflow`, `systematic-debugging`, `writing-plans`, `verification-before-completion`, `security-review`, `security-scan`, `council`, `using-git-worktrees`, `finishing-a-development-branch`, `requesting-code-review`, `receiving-code-review`); data and delivery (`postgres-patterns`, `prisma-patterns`, `database-migrations`, `deployment-patterns`, `github-ops`, `terminal-ops`, `e2e-testing`, `error-handling`); research (`last30days`, `deep-research`, `exa-search`, `search-first`, `graphify`); animation and 3D (`gsap-core`, `gsap-frameworks`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-utils`, `threejs-animation`, `threejs-fundamentals`, `threejs-geometry`, `threejs-interaction`, `threejs-lighting`, `threejs-loaders`, `threejs-materials`, `threejs-postprocessing`, `threejs-shaders`, `threejs-textures`); video and story (`remotion-video-creation`, `short-video-production`, `story-engineering`, `video-ai-automation`, `ai-video-prompt-engineer`).
+
+**Not bundled** (state the gap, never fake it): `design-taste-frontend`, `api-connector-builder`, `benchmark-optimization-loop`, `ai-regression-testing`, `hyperframes`, `remotion-to-hyperframes`, and stack-specific skills an agent names (`django-security`, `mysql-patterns`). `skills_status` shows what is on this machine.
+
+Each agent file lists its primary and supporting skills; use that mapping, one primary plus only what the task needs, no blanket preloading. The installed `SKILL.md` is the source of truth; a missing skill is one line ("not installed"), then proceed. A driver may load a skill once and pass the distilled rules in the brief.
+
+Blocked roots (home directory, harness config dirs, system dirs) make graphyloop tools return a skip message by design: accept it. After a restart re-read `swarm_state`; live task state does not survive one.

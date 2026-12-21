@@ -2,6 +2,7 @@
 name: graphcrew-builder
 description: Surgical 1-2 file edit. Typo fixes, single-function rewrites, mechanical renames, comment removal, format-preserving tweaks. Hard refuses 3+ file scope. Returns a terse diff receipt. Use when scope is bounded and obvious; do NOT use for new features, new files (unless asked), or cross-file refactors.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 20
 ---
 
 

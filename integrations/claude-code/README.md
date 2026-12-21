@@ -3,13 +3,20 @@
 GraphyLoop ships as a native Claude Code plugin providing:
 
 - **15 `/graphyloop:chadi-*` commands** (`chadi-fast`, `chadi-waves`, `chadi-plan`, `chadi-recall`, `chadi-db`, `chadi-deploy`, `chadi-review`, `chadi-audit`, `chadi-init`, `chadi-go`, `chadi-discuss`, `chadi-research`, `chadi-confusing`, `chadi-skills`, `chadi-release`)
-- **26 agent definitions** (`agent-chadi` driver + 25 specialist and crew lanes)
+- **26 worktree-aware agent definitions** (`agent-chadi` driver + 25 specialist lanes with `tools`, `disallowedTools`, `maxTurns`, `memory: project`, `isolation: worktree`)
+- **Deterministic hooks** (`hooks/hooks.json`: `SessionStart`, `PreToolUse`, `Stop` — Auto-Mode safe)
 - **3 core skills** (`graphyloop-workflow`, `graphyloop-waves`, `swarm-memory`)
-- **MCP server** (`graphyloop` via `npx -y graphyloop@0.6.5 mcp`)
+- **MCP 2026-07-28 server** (`graphyloop` via `npx -y graphyloop@0.6.5 mcp` — 15 tools, Resources, Prompts, MCP-bundled skills)
 
-## Install from the marketplace
+## Install
 
-Inside a Claude Code session:
+Direct Git install inside a Claude Code session:
+
+```text
+/plugin install chadixearth/graphyloop
+```
+
+Or via marketplace:
 
 ```text
 /plugin marketplace add chadixearth/graphyloop

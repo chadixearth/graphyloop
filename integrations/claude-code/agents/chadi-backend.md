@@ -2,6 +2,7 @@
 name: chadi-backend
 description: Backend/API implementation helper for routes, services, validation, auth, and server behavior.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 40
 ---
 
 

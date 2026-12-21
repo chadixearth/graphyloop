@@ -2,6 +2,7 @@
 name: graphcrew-fixer
 description: Minimal fix agent. Reads error output, makes 1-file surgical fix. No discovery, no exploration, no context beyond the error itself. Use when test fails, build breaks, or lint error needs fixing. Hard refuses multi-file changes, new features, or speculative refactors. Faster than graphcrew-builder for pure fix work — no reading around, no architecture consideration.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 15
 ---
 
 

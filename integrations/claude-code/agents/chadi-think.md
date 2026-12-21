@@ -2,6 +2,8 @@
 name: chadi-think
 description: Deep thinking/planning subagent. Spawned by agent-chadi when task needs complex reasoning, architecture design, or hard problem-solving. Returns plan — does not code.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 40
 ---
 
 

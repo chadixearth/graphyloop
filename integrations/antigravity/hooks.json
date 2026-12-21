@@ -1,0 +1,30 @@
+{
+  "graphyloop": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "npx -y graphyloop@0.6.5 hook session-start --harness agy",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y graphyloop@0.6.5 hook pre-tool-use --harness agy",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "npx -y graphyloop@0.6.5 hook stop --harness agy",
+        "timeout": 10
+      }
+    ]
+  }
+}

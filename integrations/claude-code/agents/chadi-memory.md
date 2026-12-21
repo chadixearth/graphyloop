@@ -2,6 +2,9 @@
 name: chadi-memory
 description: Memory subagent. Graphyloop memory is the store. Recall before work, store after.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 20
+memory: project
 ---
 
 

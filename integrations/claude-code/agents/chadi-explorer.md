@@ -2,6 +2,8 @@
 name: chadi-explorer
 description: Read-only repo explorer for architecture, affected files, dependencies, route maps, and codebase context.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
 ---
 
 

@@ -2,6 +2,8 @@
 name: chadi-docs
 description: Documentation subagent for README, API docs, inline comments, CHANGELOG, migration guides, and project documentation writing.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
 ---
 
 

@@ -2,6 +2,7 @@
 name: chadi-data
 description: Database and data-flow helper for schema, migrations, queries, indexes, Prisma/Supabase/Postgres/MySQL/Redis, and data integrity.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 40
 ---
 
 

@@ -24,9 +24,12 @@ jobs:
           for f in $(find . -name '*.mjs' -not -path './node_modules/*'); do
             node --check "$f"
           done
-      - name: Check generated integrations match sources
+      - name: Check generated integrations and SEO/GEO docs match sources
         shell: bash
-        run: node scripts/build-integrations.mjs --check
+        run: |
+          node scripts/build-integrations.mjs --check
+          node scripts/build-docs.mjs --check
+          node scripts/geo-audit.mjs
       - name: Run test suite
         shell: bash
         run: node scripts/run-tests.mjs
@@ -39,11 +42,12 @@ jobs:
           test -f "$SANDBOX/.graphyloop/graphyloop/cli.mjs"
           test -f "$SANDBOX/.graphyloop/mcp-server.mjs"
           # engine.mjs imports these statically: a tree missing one cannot load.
-          for f in mcp engine secrets stack planner safe-fs; do
+          for f in mcp engine secrets stack planner safe-fs hooks; do
             test -f "$SANDBOX/.graphyloop/lib/$f.mjs"
           done
           test -d "$SANDBOX/.claude/agents"
           test -f "$SANDBOX/.codex/config.toml"
+          test -f "$SANDBOX/.codex/agents/agent-chadi.toml"
           test -f "$SANDBOX/.cursor/mcp.json"
           # DeepSeek Harness: the home patch layer is what mounts the MCP client,
           # and it must stay a top-level YAML list or dsh fails loud at boot.
@@ -70,6 +74,11 @@ jobs:
           grep -q '"graphyloop"' "$SANDBOX/.gemini/settings.json"
           test -f "$SANDBOX/.gemini/commands/chadi-init.toml"
           test -f "$SANDBOX/.gemini/GEMINI.md"
+          # Google Antigravity (agy): native plugin with root hooks.json + mcp_config.json + rules/AGENTS.md.
+          test -f "$SANDBOX/.gemini/config/plugins/graphyloop/plugin.json"
+          test -f "$SANDBOX/.gemini/config/plugins/graphyloop/mcp_config.json"
+          test -f "$SANDBOX/.gemini/config/plugins/graphyloop/hooks.json"
+          test -f "$SANDBOX/.gemini/config/plugins/graphyloop/rules/AGENTS.md"
           # Every present harness must be wired and the core current.
           node bin/graphyloop.mjs doctor --home "$SANDBOX" > /tmp/doctor.log 2>&1
           grep -q GRAPH_LOOP_DOCTOR_OK /tmp/doctor.log

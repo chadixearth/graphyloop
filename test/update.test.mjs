@@ -217,9 +217,10 @@ test('help documents the update command', () => {
   assert.match(res.out, /--check\s+update only: report drift, write nothing/)
 })
 
-test('help lists all seven harnesses', () => {
+test('help lists all eight harnesses and the hook command', () => {
   const res = cli('--help')
-  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini']) {
+  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini', 'agy']) {
     assert.ok(res.out.includes(name), `help missing ${name}`)
   }
+  assert.match(res.out, /graphyloop hook/)
 })

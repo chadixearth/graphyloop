@@ -2,6 +2,8 @@
 name: chadi-performance
 description: Performance and reliability review subagent for render performance, bundle size, API latency, database queries, caching, retries, loading states, and reliability.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
 ---
 
 

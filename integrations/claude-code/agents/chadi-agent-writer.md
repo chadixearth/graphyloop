@@ -2,6 +2,7 @@
 name: chadi-agent-writer
 description: Agent/command/skill builder. Reads existing agent patterns, scaffolds new agents, validates agent files against schema. Meta-capability — agent-chadi uses this to build its own team.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 30
 ---
 
 

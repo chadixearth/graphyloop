@@ -2,6 +2,8 @@
 name: chadi-devops
 description: DevOps/release helper for environment variables, deployment config, CI checks, build commands, release notes, and rollback planning.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 40
+isolation: worktree
 ---
 
 

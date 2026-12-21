@@ -1,6 +1,6 @@
 {
   "name": "graphyloop",
-  "description": "GraphyLoop agentic workflow kit (Workflow v3, 25-agent squad, slash commands, core skills, and MCP server) for Claude Code.",
+  "description": "GraphyLoop agentic workflow kit (Workflow v4, deterministic hooks, 25-agent squad, slash commands, core skills, and MCP 2026-07-28 server) for Claude Code.",
   "owner": {
     "name": "Richard Legaspi",
     "url": "https://github.com/chadixearth"
@@ -9,12 +9,13 @@
     {
       "name": "graphyloop",
       "source": "./integrations/claude-code",
-      "description": "GraphyLoop Workflow v3 for Claude Code: the /graphyloop:chadi-* commands, the agent squad, core workflow skills and the graphyloop MCP server (wave planner, persistent memory, secrets, preflight).",
+      "description": "GraphyLoop Workflow v4 for Claude Code: the /graphyloop:chadi-* commands, 26 worktree-aware agents, Auto-Mode-safe hooks, core workflow skills and the MCP 2026-07-28 server (wave planner, BM25 memory, secrets, preflight, bundled skills).",
       "category": "development",
       "tags": [
         "workflow",
         "agents",
         "subagents",
+        "hooks",
         "mcp",
         "memory",
         "agent-skills",

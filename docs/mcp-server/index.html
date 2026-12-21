@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphyLoop MCP Server (2026-07-28) — 15 Tools, Resources, Prompts &amp; Bundled Skills</title>
+<meta name="description" content="Technical reference for the zero-dependency GraphyLoop MCP server (io.github.chadixearth/graphyloop): 15 workflow/memory/secrets tools, MCP Resources, Prompts and 2026-07-28 io.modelcontextprotocol/skills.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://chadixearth.github.io/graphyloop/mcp-server/">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Richard Legaspi">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GraphyLoop">
+<meta property="og:title" content="GraphyLoop MCP Server (2026-07-28) — 15 Tools, Resources, Prompts &amp; Bundled Skills">
+<meta property="og:description" content="Technical reference for the zero-dependency GraphyLoop MCP server (io.github.chadixearth/graphyloop): 15 workflow/memory/secrets tools, MCP Resources, Prompts and 2026-07-28 io.modelcontextprotocol/skills.">
+<meta property="og:url" content="https://chadixearth.github.io/graphyloop/mcp-server/">
+<meta property="og:image" content="https://chadixearth.github.io/graphyloop/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GraphyLoop — cross-harness agentic workflow kit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GraphyLoop MCP Server (2026-07-28) — 15 Tools, Resources, Prompts &amp; Bundled Skills">
+<meta name="twitter:description" content="Technical reference for the zero-dependency GraphyLoop MCP server (io.github.chadixearth/graphyloop): 15 workflow/memory/secrets tools, MCP Resources, Prompts and 2026-07-28 io.modelcontextprotocol/skills.">
+<meta name="twitter:image" content="https://chadixearth.github.io/graphyloop/assets/social-preview.png">
+<link rel="alternate" type="text/markdown" href="https://chadixearth.github.io/graphyloop/mcp-server/index.md" title="Markdown mirror">
+<link rel="alternate" type="text/plain" href="https://chadixearth.github.io/graphyloop/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="https://chadixearth.github.io/graphyloop/llms-full.txt" title="llms-full.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "GraphyLoop MCP Server (2026-07-28) — 15 Tools, Resources, Prompts & Bundled Skills",
+  "description": "Technical reference for the zero-dependency GraphyLoop MCP server (io.github.chadixearth/graphyloop): 15 workflow/memory/secrets tools, MCP Resources, Prompts and 2026-07-28 io.modelcontextprotocol/skills.",
+  "url": "https://chadixearth.github.io/graphyloop/mcp-server/",
+  "dateModified": "2026-11-02",
+  "datePublished": "2026-08-14",
+  "version": "0.6.5",
+  "author": {
+    "@type": "Person",
+    "name": "Richard Legaspi",
+    "url": "https://github.com/chadixearth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Richard Legaspi",
+    "url": "https://github.com/chadixearth"
+  },
+  "image": "https://chadixearth.github.io/graphyloop/assets/social-preview.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chadixearth.github.io/graphyloop/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MCP Server",
+      "item": "https://chadixearth.github.io/graphyloop/mcp-server/"
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--fg:#14162a;--muted:#555a72;--card:#f5f6fb;--line:#dfe2ee;--accent:#4f46e5;--accent-fg:#fff;--code:#eceefa;--ring:#4f46e5}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1020;--fg:#eceefb;--muted:#a3a8c6;--card:#171a31;--line:#2a2e4d;--accent:#8b8ff8;--accent-fg:#0e1020;--code:#1f2342;--ring:#8b8ff8}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:4px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+code{background:var(--code);padding:.1em .35em;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:16px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--fg)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-fg);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.crumbs{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.hero{padding:48px 0 36px}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:1.12rem;color:var(--muted);max-width:780px;margin:0 0 24px}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cmd pre{margin:0;flex:1 1 260px;min-width:0;font-size:1.05rem}
+button.copy{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:14px 22px;cursor:pointer;min-height:48px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.facts{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.9rem;color:var(--muted)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:0 0 18px;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:18px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.card p{margin:0 0 8px;color:var(--muted);font-size:.96rem}
+.card p:last-child{margin-bottom:0}
+.card .tag{font-size:.82rem;color:var(--accent);font-weight:600}
+ol.steps{counter-reset:s;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 58px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center}
+ol.steps h3{margin-top:0}
+ol.steps p{margin:0;color:var(--muted);font-size:.96rem}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card)}
+.faq h3{margin-top:22px}
+.faq p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.95rem}
+footer ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="https://chadixearth.github.io/graphyloop/">GraphyLoop</a>
+<nav aria-label="Primary"><ul>
+<li><a href="https://chadixearth.github.io/graphyloop/workflow/">Workflow v4</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/mcp-server/">MCP Server</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/benchmarks/">Benchmarks</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/compare/">Compare</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/claude-code/">Claude Code</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/codex/">Codex</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/antigravity/">Antigravity</a></li>
+<li><a href="https://github.com/chadixearth/graphyloop">GitHub</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://chadixearth.github.io/graphyloop/">Home</a> / <span>MCP Server</span></nav>
+<div class="hero">
+<h1>GraphyLoop MCP Server (<code>2026-07-28</code>)</h1>
+<blockquote>One zero-dependency stdio MCP server registered as <code>io.github.chadixearth/graphyloop</code> exposing 15 tools, live state/memory Resources, 15 workflow Prompts, and dynamic <code>io.modelcontextprotocol/skills</code> bundled skills.</blockquote>
+<pre><code>npx -y graphyloop mcp</code></pre>
+</div>
+
+<section aria-labelledby="h-surface">
+<h2 id="h-surface">Protocol surface</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Surface</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><th scope="row">Protocol versions</th><td>2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25, 2026-07-28</td></tr>
+<tr><th scope="row">MCP Registry ID</th><td>io.github.chadixearth/graphyloop (npx -y graphyloop mcp over stdio)</td></tr>
+<tr><th scope="row">Tools (15)</th><td>agent_spawn, agent_list, plan_feature, task_distribute, task_record, swarm_state, memory_store, memory_search, memory_forget, secrets_status, secrets_set, env_sync, preflight, skills_status, shutdown</td></tr>
+<tr><th scope="row">Resources</th><td>graphyloop://state, graphyloop://memory/recent, graphyloop://workflow, graphyloop://skills/&lt;name&gt;/SKILL.md</td></tr>
+<tr><th scope="row">Prompts (15)</th><td>chadi-init, chadi-plan, chadi-waves, chadi-fast, chadi-review, chadi-audit, chadi-db, chadi-deploy, chadi-recall, chadi-research, chadi-discuss, chadi-confusing, chadi-go, chadi-release, chadi-skills</td></tr>
+<tr><th scope="row">MCP-Bundled Skills (12)</th><td>io.modelcontextprotocol/skills extension (skills/list, skills/get) serving all 12 GraphyLoop-authored core skills dynamically</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<ul>
+<li><a href="https://chadixearth.github.io/graphyloop/">Home</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/workflow/">Workflow v4</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/benchmarks/">Benchmarks</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/compare/">Compare Workflows</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/mcp-server/">MCP Server</a></li>
+<li><a href="https://github.com/chadixearth/graphyloop">GitHub</a></li>
+<li><a href="https://www.npmjs.com/package/graphyloop">npm</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/llms.txt">llms.txt</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/llms-full.txt">llms-full.txt</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/mcp-server/index.md">Markdown</a></li>
+</ul>
+<p>GraphyLoop 0.6.5 · Updated 2026-11-02 · MIT © 2026 Richard Legaspi (<a href="https://github.com/chadixearth">chadixearth</a>)</p>
+</div>
+</footer>
+</body>
+</html>

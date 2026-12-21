@@ -19,7 +19,7 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claudeAgentFromSource, claudeCommandFile } from '../lib/frontmatter.mjs';
+import { claudeAgentFromSource, claudeCommandFile, codexAgentFromSource } from '../lib/frontmatter.mjs';
 
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(THIS_DIR, '..');
@@ -127,7 +127,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
   // The npm description sells the whole kit ("also ships as a Claude Code
   // plugin"), which reads wrong inside the plugin itself, so the plugin and its
   // marketplace entry describe only what the plugin installs.
-  const pluginDescription = 'GraphyLoop Workflow v3 for Claude Code: the /graphyloop:chadi-* commands, the agent squad, core workflow skills and the graphyloop MCP server (wave planner, persistent memory, secrets, preflight).';
+  const pluginDescription = 'GraphyLoop Workflow v4 for Claude Code: the /graphyloop:chadi-* commands, 26 worktree-aware agents, Auto-Mode-safe hooks, core workflow skills and the MCP 2026-07-28 server (wave planner, BM25 memory, secrets, preflight, bundled skills).';
 
   // 2. Repo-root .claude-plugin/marketplace.json.
   // Note: `version` lives in integrations/claude-code/.claude-plugin/plugin.json
@@ -135,7 +135,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
   // triggers a duplicate-version warning in `claude plugin validate`.
   const marketplaceJson = {
     name: 'graphyloop',
-    description: 'GraphyLoop agentic workflow kit (Workflow v3, 25-agent squad, slash commands, core skills, and MCP server) for Claude Code.',
+    description: 'GraphyLoop agentic workflow kit (Workflow v4, deterministic hooks, 25-agent squad, slash commands, core skills, and MCP 2026-07-28 server) for Claude Code.',
     owner: author,
     plugins: [
       {
@@ -145,7 +145,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
         // Discovery fields: marketplace browsers and plugin directories that
         // crawl .claude-plugin/marketplace.json filter on category and tags.
         category: 'development',
-        tags: ['workflow', 'agents', 'subagents', 'mcp', 'memory', 'agent-skills', 'planning'],
+        tags: ['workflow', 'agents', 'subagents', 'hooks', 'mcp', 'memory', 'agent-skills', 'planning'],
         homepage: pkg.homepage,
         license: pkg.license || 'MIT',
       },
@@ -177,6 +177,50 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
   };
   expected.set('integrations/claude-code/.mcp.json', jsonText(mcpJson));
 
+  // 4b. Plugin hooks: integrations/claude-code/hooks/hooks.json.
+  // Plugin-scoped hooks stay trusted under Claude Code Auto Mode (Dec 2026) and
+  // never auto-approve — safe actions return `{}` so user policy stays intact.
+  const claudeHooksJson = {
+    description: 'GraphyLoop Workflow v4 deterministic hooks: SessionStart recall, PreToolUse destructive/secret/lane-ownership guard, loop-safe Stop proof gate.',
+    hooks: {
+      SessionStart: [
+        {
+          hooks: [
+            {
+              type: 'command',
+              command: `npx -y graphyloop@${version} hook session-start --harness claude`,
+              timeout: 10,
+            },
+          ],
+        },
+      ],
+      PreToolUse: [
+        {
+          matcher: 'Bash|Write|Edit',
+          hooks: [
+            {
+              type: 'command',
+              command: `npx -y graphyloop@${version} hook pre-tool-use --harness claude`,
+              timeout: 10,
+            },
+          ],
+        },
+      ],
+      Stop: [
+        {
+          hooks: [
+            {
+              type: 'command',
+              command: `npx -y graphyloop@${version} hook stop --harness claude`,
+              timeout: 10,
+            },
+          ],
+        },
+      ],
+    },
+  };
+  expected.set('integrations/claude-code/hooks/hooks.json', jsonText(claudeHooksJson));
+
   // 5. Plugin README: integrations/claude-code/README.md.
   const pluginReadme = [
     '# GraphyLoop — Claude Code Plugin',
@@ -184,13 +228,20 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
     'GraphyLoop ships as a native Claude Code plugin providing:',
     '',
     '- **15 `/graphyloop:chadi-*` commands** (`chadi-fast`, `chadi-waves`, `chadi-plan`, `chadi-recall`, `chadi-db`, `chadi-deploy`, `chadi-review`, `chadi-audit`, `chadi-init`, `chadi-go`, `chadi-discuss`, `chadi-research`, `chadi-confusing`, `chadi-skills`, `chadi-release`)',
-    '- **26 agent definitions** (`agent-chadi` driver + 25 specialist and crew lanes)',
+    '- **26 worktree-aware agent definitions** (`agent-chadi` driver + 25 specialist lanes with `tools`, `disallowedTools`, `maxTurns`, `memory: project`, `isolation: worktree`)',
+    '- **Deterministic hooks** (`hooks/hooks.json`: `SessionStart`, `PreToolUse`, `Stop` — Auto-Mode safe)',
     '- **3 core skills** (`graphyloop-workflow`, `graphyloop-waves`, `swarm-memory`)',
-    `- **MCP server** (\`graphyloop\` via \`npx -y graphyloop@${version} mcp\`)`,
+    `- **MCP 2026-07-28 server** (\`graphyloop\` via \`npx -y graphyloop@${version} mcp\` — 15 tools, Resources, Prompts, MCP-bundled skills)`,
     '',
-    '## Install from the marketplace',
+    '## Install',
     '',
-    'Inside a Claude Code session:',
+    'Direct Git install inside a Claude Code session:',
+    '',
+    '```text',
+    '/plugin install chadixearth/graphyloop',
+    '```',
+    '',
+    'Or via marketplace:',
     '',
     '```text',
     '/plugin marketplace add chadixearth/graphyloop',
@@ -248,8 +299,102 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
       const srcFile = path.join(skillRoot, rel);
       const content = readFileSync(srcFile, 'utf8');
       expected.set(`integrations/claude-code/skills/${skillName}/${rel}`, normalizeLf(content));
+      expected.set(`integrations/codex/skills/${skillName}/${rel}`, normalizeLf(content));
+      expected.set(`integrations/antigravity/skills/${skillName}/${rel}`, normalizeLf(content));
     }
   }
+
+  // 8b. Native Codex plugin: integrations/codex/
+  expected.set('integrations/codex/plugin.json', jsonText({
+    name: 'graphyloop',
+    version,
+    description: 'GraphyLoop Workflow v4 for OpenAI Codex & Skydive: 26 TOML subagents, core Agent Skills and the MCP 2026-07-28 server.',
+    author,
+    homepage: pkg.homepage,
+    repository: repoUrl,
+    license: pkg.license || 'MIT',
+  }));
+  expected.set('integrations/codex/.mcp.json', jsonText(mcpJson));
+  for (const entry of agentFiles) {
+    const srcText = readFileSync(path.join(agentsDir, entry), 'utf8');
+    const tomlName = entry.replace(/\.md$/, '.toml');
+    expected.set(`integrations/codex/agents/${tomlName}`, normalizeLf(codexAgentFromSource(srcText, entry)));
+  }
+  expected.set('integrations/codex/README.md', normalizeLf([
+    '# GraphyLoop — OpenAI Codex Plugin',
+    '',
+    `Native Codex plugin bundle for GraphyLoop ${version}: 26 TOML subagents (\`agents/*.toml\`), core Agent Skills, and the MCP \`2026-07-28\` server (\`npx -y graphyloop@${version} mcp\`).`,
+    '',
+    'Install all Codex files into `~/.codex/` and `~/.agents/skills/` with:',
+    '',
+    '```bash',
+    'npx graphyloop --harness codex',
+    '```',
+  ].join('\n')));
+
+  // 8c. Native Google Antigravity plugin: integrations/antigravity/
+  expected.set('integrations/antigravity/plugin.json', jsonText({
+    name: 'graphyloop',
+    version,
+    description: 'GraphyLoop Workflow v4 native plugin for Google Antigravity CLI & IDE (agy): protojson hooks, MCP 2026-07-28 server, rules and core skills.',
+    author,
+    homepage: pkg.homepage,
+    repository: repoUrl,
+    license: pkg.license || 'MIT',
+  }));
+  expected.set('integrations/antigravity/mcp_config.json', jsonText(mcpJson));
+  expected.set('integrations/antigravity/hooks.json', jsonText({
+    graphyloop: {
+      SessionStart: [
+        { type: 'command', command: `npx -y graphyloop@${version} hook session-start --harness agy`, timeout: 10 },
+      ],
+      PreToolUse: [
+        {
+          matcher: 'run_command|write_file|edit_file|replace_file_content|multi_replace_file_content',
+          hooks: [
+            { type: 'command', command: `npx -y graphyloop@${version} hook pre-tool-use --harness agy`, timeout: 10 },
+          ],
+        },
+      ],
+      Stop: [
+        { type: 'command', command: `npx -y graphyloop@${version} hook stop --harness agy`, timeout: 10 },
+      ],
+    },
+  }));
+  const wfFile = path.join(repoRoot, 'workflow', 'AGENTS.md');
+  if (existsSync(wfFile)) {
+    expected.set('integrations/antigravity/rules/AGENTS.md', normalizeLf(readFileSync(wfFile, 'utf8')));
+  }
+  expected.set('integrations/antigravity/README.md', normalizeLf([
+    '# GraphyLoop — Google Antigravity Plugin (`agy`)',
+    '',
+    `Native Antigravity plugin bundle for GraphyLoop ${version}: \`plugin.json\`, \`mcp_config.json\`, root-level protojson \`hooks.json\`, \`rules/AGENTS.md\` and core skills.`,
+    '',
+    'Install directly into `~/.gemini/config/plugins/graphyloop/` with:',
+    '',
+    '```bash',
+    'npx graphyloop --harness agy',
+    '```',
+  ].join('\n')));
+
+  // 8d. Native Gemini CLI extension manifest: integrations/gemini-cli/
+  expected.set('integrations/gemini-cli/gemini-extension.json', jsonText({
+    name: 'graphyloop',
+    version,
+    description: 'GraphyLoop Workflow v4 extension for Gemini CLI: MCP 2026-07-28 server, persistent BM25 memory, wave planning and deploy preflight.',
+    contextFileName: 'GEMINI.md',
+    mcpServers: {
+      graphyloop: {
+        command: 'npx',
+        args: ['-y', `graphyloop@${version}`, 'mcp'],
+      },
+    },
+  }));
+  expected.set('integrations/gemini-cli/README.md', normalizeLf([
+    '# GraphyLoop — Gemini CLI Extension',
+    '',
+    `Gemini CLI extension manifest for GraphyLoop ${version}. Install via \`npx graphyloop --harness gemini\` (for individual Google accounts, use \`npx graphyloop --harness agy\`).`,
+  ].join('\n')));
 
   // 9. Hand-written version-bearing files (skipped if absent in partial test clones).
   const semverRe = '\\d+\\.\\d+\\.\\d+(?:-[\\w.]+)?';
@@ -312,7 +457,13 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
 
 export function buildIntegrations({ repoRoot = REPO_ROOT, check = false } = {}) {
   const expected = computeExpectedFiles(repoRoot);
-  const managedRoots = ['integrations/claude-code', '.claude-plugin'];
+  const managedRoots = [
+    'integrations/claude-code',
+    'integrations/codex',
+    'integrations/antigravity',
+    'integrations/gemini-cli',
+    '.claude-plugin',
+  ];
 
   // Collect all currently existing files under managed directories so orphaned
   // files whose source was removed get detected (in --check) or deleted.

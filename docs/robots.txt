@@ -1,4 +1,35 @@
+# GraphyLoop crawler policy — explicitly welcomes search and AI answer engines
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://chadixearth.github.io/graphyloop/sitemap.xml
+# Machine-readable LLM entry points:
+# https://chadixearth.github.io/graphyloop/llms.txt
+# https://chadixearth.github.io/graphyloop/llms-full.txt

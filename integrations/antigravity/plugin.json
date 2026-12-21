@@ -1,0 +1,12 @@
+{
+  "name": "graphyloop",
+  "version": "0.6.5",
+  "description": "GraphyLoop Workflow v4 native plugin for Google Antigravity CLI & IDE (agy): protojson hooks, MCP 2026-07-28 server, rules and core skills.",
+  "author": {
+    "name": "Richard Legaspi",
+    "url": "https://github.com/chadixearth"
+  },
+  "homepage": "https://chadixearth.github.io/graphyloop/",
+  "repository": "https://github.com/chadixearth/graphyloop",
+  "license": "MIT"
+}

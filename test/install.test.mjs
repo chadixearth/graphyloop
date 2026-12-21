@@ -351,7 +351,7 @@ test('a forced re-install over an unchanged tree writes nothing and leaves no ba
   // Anchored on the present column so the "claude root: ..." log line cannot match.
   const copiedRows = res.stdout
     .split(/\r?\n/)
-    .filter((line) => /^ {2}(core|opencode|claude|codex|cursor|dsh|omp|gemini)\s+(?:-|yes|no)\s+\d+/.test(line))
+    .filter((line) => /^ {2}(core|opencode|claude|codex|cursor|dsh|omp|gemini|agy)\s+(?:-|yes|no)\s+\d+/.test(line))
   assert.ok(copiedRows.length > 0, `expected a report table, got:\n${res.stdout}`)
   for (const row of copiedRows) {
     const copied = Number(row.trim().split(/\s+/)[2])
@@ -492,11 +492,11 @@ test('re-install after uninstall restores everything (round trip)', () => {
   assert.equal(countOccurrences(toml, '[mcp_servers.graphyloop]'), 1, 'codex section restored once')
 })
 
-test('doctor lists all seven harnesses with wired status and an OK marker', () => {
+test('doctor lists all eight harnesses with wired status and an OK marker', () => {
   const res = runCli(['doctor', '--home', sandbox])
   assert.equal(res.status, 0, res.stdout + res.stderr)
   const out = res.stdout.toLowerCase()
-  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini']) {
+  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini', 'agy']) {
     assert.ok(out.includes(name), `doctor output missing ${name}: ${res.stdout}`)
   }
   assert.match(res.stdout, /\bwired\b/, 'doctor has a wired column')

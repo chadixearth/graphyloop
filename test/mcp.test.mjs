@@ -183,9 +183,43 @@ after(async () => {
 test('initialize returns protocol version and server info', { timeout: 15000 }, async () => {
   const msg = await rpc('initialize', {})
   assert.equal(msg.result.protocolVersion, '2024-11-05')
-  assert.deepEqual(msg.result.capabilities, { tools: {} })
+  assert.deepEqual(msg.result.capabilities, {
+    tools: {},
+    resources: {},
+    prompts: {},
+    extensions: { 'io.modelcontextprotocol/skills': {} },
+  })
   assert.equal(msg.result.serverInfo.name, 'graphyloop-mcp')
   assert.equal(msg.result.serverInfo.version, PKG_VERSION, 'serverInfo.version tracks package.json')
+})
+
+test('initialize negotiates MCP 2026-07-28 and exposes resources, prompts, and bundled skills', { timeout: 15000 }, async () => {
+  const init = await rpc('initialize', { protocolVersion: '2026-07-28' })
+  assert.equal(init.result.protocolVersion, '2026-07-28')
+
+  const resList = await rpc('resources/list', {})
+  const uris = resList.result.resources.map((r) => r.uri)
+  assert.ok(uris.includes('graphyloop://state'))
+  assert.ok(uris.includes('graphyloop://memory/recent'))
+  assert.ok(uris.includes('graphyloop://workflow'))
+
+  const wfRead = await rpc('resources/read', { uri: 'graphyloop://workflow' })
+  assert.match(wfRead.result.contents[0].text, /GraphyLoop Workflow v4/)
+
+  const stateRead = await rpc('resources/read', { uri: 'graphyloop://state' })
+  assert.equal(JSON.parse(stateRead.result.contents[0].text).initialized, true)
+
+  const prompts = await rpc('prompts/list', {})
+  assert.ok(prompts.result.prompts.some((p) => p.name === 'chadi-init'))
+  const pGet = await rpc('prompts/get', { name: 'chadi-fast', arguments: { arguments: 'fix login bug' } })
+  assert.ok(pGet.result.messages[0].content.text.includes('fix login bug'))
+
+  const skills = await rpc('skills/list', {})
+  assert.ok(skills.result.skills.some((s) => s.name === 'graphyloop-workflow'))
+  const sGet = await rpc('skills/get', { name: 'graphyloop-workflow' })
+  assert.equal(sGet.result.name, 'graphyloop-workflow')
+  assert.match(sGet.result.content, /GraphyLoop Workflow v4/)
+  assert.equal(sGet.result.uri, 'graphyloop://skills/graphyloop-workflow/SKILL.md')
 })
 
 test('notifications/initialized produces no response', { timeout: 15000 }, async () => {

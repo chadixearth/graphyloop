@@ -2,6 +2,8 @@
 name: chadi-quality
 description: Code quality subagent for linting, formatting, type checking enforcement, and code convention audits. Runs linters, formatters, and type-checkers; fixes violations; enforces project code standards.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 25
 ---
 
 

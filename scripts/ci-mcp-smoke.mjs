@@ -29,6 +29,7 @@ const jsonWired = [
   ['cursor', path.join(home, '.cursor', 'mcp.json')],
   ['omp', path.join(home, '.omp', 'agent', 'mcp.json')],
   ['gemini', path.join(home, '.gemini', 'settings.json')],
+  ['agy', path.join(home, '.gemini', 'config', 'plugins', 'graphyloop', 'mcp_config.json')],
 ];
 for (const [name, file] of jsonWired) {
   if (!existsSync(file)) continue; // harness not installed in this sandbox
@@ -49,13 +50,20 @@ server.stdout.setEncoding('utf8');
 server.stdout.on('data', (d) => { out += d; });
 server.stderr.on('data', (d) => { console.error('server stderr:', String(d)); });
 
-server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })}\n`);
+server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2026-07-28' } })}\n`);
 server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} })}\n`);
+server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'skills/list', params: {} })}\n`);
+server.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 4, method: 'prompts/list', params: {} })}\n`);
 
 setTimeout(() => {
   const lines = out.trim().split('\n').filter(Boolean);
-  if (lines.length !== 2) {
-    console.error(`expected 2 responses, got ${lines.length}: ${out}`);
+  if (lines.length !== 4) {
+    console.error(`expected 4 responses, got ${lines.length}: ${out}`);
+    process.exit(1);
+  }
+  const initResp = JSON.parse(lines[0]);
+  if (initResp.result?.protocolVersion !== '2026-07-28') {
+    console.error(`expected 2026-07-28 protocol negotiation, got: ${lines[0]}`);
     process.exit(1);
   }
   let list;
@@ -80,7 +88,17 @@ setTimeout(() => {
     console.error(`installed server tool set differs from this build — missing: [${missing}] unexpected: [${extra}]`);
     process.exit(1);
   }
-  console.log(`MCP_SERVER_OK (${got.length} tools)`);
+  const skills = JSON.parse(lines[2])?.result?.skills;
+  const prompts = JSON.parse(lines[3])?.result?.prompts;
+  if (!Array.isArray(skills) || skills.length < 10) {
+    console.error(`expected MCP-bundled skills (>=10), got: ${lines[2]}`);
+    process.exit(1);
+  }
+  if (!Array.isArray(prompts) || prompts.length < 10) {
+    console.error(`expected MCP prompts (>=10), got: ${lines[3]}`);
+    process.exit(1);
+  }
+  console.log(`MCP_SERVER_OK (${got.length} tools, ${skills.length} skills, ${prompts.length} prompts)`);
   server.stdin.end();
   process.exit(0);
 }, 3000);

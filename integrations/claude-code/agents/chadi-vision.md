@@ -2,6 +2,8 @@
 name: chadi-vision
 description: Vision subagent for image processing. Read-only. Describes images, screenshots, sketches and diagrams as text. The driver dispatches it when the user attaches an image or asks about visual content and the main model cannot see images.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 20
 ---
 
 

@@ -2,6 +2,7 @@
 name: chadi-refactor
 description: Safe cross-file refactoring agent. Renames, symbol extraction, module restructuring, pattern-based code transformation. Uses ast-grep for structural search/replace and impact analysis. Dry-run first, verify no breakage. Hard refuses new features or behavioral changes — refactor only.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 30
 ---
 
 

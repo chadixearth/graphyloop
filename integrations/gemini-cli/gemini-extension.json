@@ -1,0 +1,16 @@
+{
+  "name": "graphyloop",
+  "version": "0.6.5",
+  "description": "GraphyLoop Workflow v4 extension for Gemini CLI: MCP 2026-07-28 server, persistent BM25 memory, wave planning and deploy preflight.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "graphyloop": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "graphyloop@0.6.5",
+        "mcp"
+      ]
+    }
+  }
+}

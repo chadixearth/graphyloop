@@ -2,6 +2,9 @@
 name: chadi-security
 description: Security review subagent for auth, RBAC, inputs, uploads, secrets, APIs, database access, XSS, CSRF, CSP, dependencies, and deployment exposure.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
+memory: project
 ---
 
 

@@ -1,16 +1,17 @@
 # Harness guide
 
-GraphyLoop wires **7 harnesses**. `npx graphyloop` detects the ones you have and wires each; on a fresh machine it wires all seven. Target one or more with `--harness claude,omp`. Back to the [README](../README.md) · [reference](reference.md).
+GraphyLoop wires **8 harnesses**. `npx graphyloop` detects the ones you have and wires each; on a fresh machine it wires all eight. Target one or more with `--harness claude,codex,agy`. Back to the [README](../README.md) · [reference](reference.md).
 
-| Harness | Name | Detected when | MCP entry written to | Agents | Commands | Skills | Workflow rules |
+| Harness | Name | Detected when | MCP entry written to | Agents | Commands / Hooks | Skills | Workflow rules |
 |---|---|---|---|---|---|---|---|
 | **OpenCode** | `opencode` | `~/.config/opencode/` | `opencode.json` plugin entries (`graphyloop_*` tools) + server-guard | `~/.config/opencode/agents/` — 26 files | 15 `/chadi-*` | `~/.config/opencode/skills/` | `AGENTS.md` |
-| **Claude Code** | `claude` | `~/.claude.json` or `~/.claude/` | `~/.claude.json` → `mcpServers.graphyloop` (or install via the Claude Code plugin; see below) | `~/.claude/agents/` — 26 files | 15 `/chadi-*` | `~/.claude/skills/` | `~/.claude/rules/graphyloop-workflow.md` |
-| **Codex** | `codex` | `~/.codex/` | `~/.codex/config.toml` → `[mcp_servers.graphyloop]` | 15 prompts | 15 prompts (`/prompts:chadi-init`) | `~/.agents/skills/` | `AGENTS.md` |
-| **Cursor / Windsurf** | `cursor` | `~/.cursor/` | `~/.cursor/mcp.json` → `mcpServers.graphyloop` | — | — | `~/.agents/skills/` | — (loads from `graphyloop-workflow` in `~/.agents/skills/`; project init writes `<project>/AGENTS.md`) |
+| **Claude Code** | `claude` | `~/.claude.json` or `~/.claude/` | `~/.claude.json` → `mcpServers.graphyloop` (or install via the Claude Code plugin; see below) | `~/.claude/agents/` — 26 worktree-aware files | 15 `/chadi-*` (plugin adds `hooks/hooks.json`) | `~/.claude/skills/` | `~/.claude/rules/graphyloop-workflow.md` |
+| **Codex & Skydive** | `codex` | `~/.codex/` | `~/.codex/config.toml` → `[mcp_servers.graphyloop]` | `~/.codex/agents/*.toml` — 26 TOML subagents | 15 prompts (`/prompts:chadi-init`) + native plugin [`integrations/codex/`](../integrations/codex/) | `~/.agents/skills/` | `AGENTS.md` |
+| **Google Antigravity** | `agy` | `~/.gemini/config/` or `~/.gemini/antigravity/` | `~/.gemini/config/plugins/graphyloop/mcp_config.json` | Native plugin [`integrations/antigravity/`](../integrations/antigravity/) | Root protojson `hooks.json` (`SessionStart`, `PreToolUse`, `Stop`) | `~/.gemini/config/plugins/graphyloop/skills/` (deduped vs `~/.agents/skills/`) | `plugins/graphyloop/rules/AGENTS.md` |
+| **Cursor / Windsurf** | `cursor` | `~/.cursor/` | `~/.cursor/mcp.json` → `mcpServers.graphyloop` | — | 15 MCP Prompts via `prompts/list` | `~/.agents/skills/` | — (loads from `graphyloop-workflow` in `~/.agents/skills/`; project init writes `<project>/AGENTS.md`) |
 | **DeepSeek Harness** | `dsh` | `~/.dsh/` or `$DSH_HOME` | `~/.dsh/cordis.patch.yml` row `id: graphyloop-mcp` | 26 role prompts + `graphyloop-squad` skill | — (dsh commands are plugins) | `~/.dsh/skills/` | `~/.dsh/AGENTS.md` |
 | **Oh My Pi** | `omp` | `~/.omp/` | `~/.omp/agent/mcp.json` → `mcpServers.graphyloop` (other keys, incl. `disabledServers`, kept) | `~/.omp/agent/agents/` — 26 squad files (`name` + `description` only, so they inherit your model) | — (omp has no file commands) | `~/.omp/agent/skills/` | `~/.omp/agent/AGENTS.md` **only when absent** |
-| **Gemini CLI** | `gemini` | `~/.gemini/` | `~/.gemini/settings.json` → `mcpServers.graphyloop` | — | `~/.gemini/commands/<name>.toml` (`/chadi-init` …) | `~/.gemini/skills/` (skipped when `~/.agents/skills/` is already populated) | `~/.gemini/GEMINI.md` **only when absent** |
+| **Gemini CLI** | `gemini` | `~/.gemini/` | `~/.gemini/settings.json` → `mcpServers.graphyloop` | — | `~/.gemini/commands/<name>.toml` + [`gemini-extension.json`](../integrations/gemini-cli/gemini-extension.json) | `~/.gemini/skills/` (skipped when `~/.agents/skills/` is already populated) | `~/.gemini/GEMINI.md` **only when absent** |
 
 Claude Code reads user-scope instructions from `~/.claude/CLAUDE.md` and `~/.claude/rules/*.md` (`AGENTS.md` is project-only), so GraphyLoop writes `~/.claude/rules/graphyloop-workflow.md`. Cursor ignores plain `.md` files in `.cursor/rules/` (project rules must be `.mdc`) and stores global User Rules in its settings UI (`Customize → Rules`), so GraphyLoop writes no rules file for Cursor — the workflow loads from the `graphyloop-workflow` skill in `~/.agents/skills/`, and running "run the graphyloop workflow init" inside a project writes that project's `AGENTS.md`, which Cursor reads from the project root. Oh My Pi and Gemini CLI never lose a rules file you already wrote: if `~/.omp/agent/AGENTS.md` or `~/.gemini/GEMINI.md` exists and differs, GraphyLoop keeps it — even with `--force` — and the workflow loads on demand from the bundled `graphyloop-workflow` skill instead.
 
@@ -55,9 +56,15 @@ codex mcp list                 # graphyloop ... enabled
 `doctor` ends with `GRAPH_LOOP_DOCTOR_OK` when every present harness is wired and the core is up to date, otherwise `GRAPH_LOOP_DOCTOR_ISSUES <n>`.
 
 
-## Gemini CLI sign-in note
+## Gemini CLI & Antigravity CLI (`agy`) note
 
-Since June 18, 2026 Google no longer serves personal Google sign-ins (Google AI Pro/Ultra and free Code Assist for individuals) in Gemini CLI (`This client is no longer supported for Gemini Code Assist for individuals`). Gemini CLI still works with a Gemini API key (`GEMINI_API_KEY`), Vertex AI, or a Code Assist Standard/Enterprise license. Google's successor for individual accounts is Antigravity CLI (`agy`), which is not a GraphyLoop harness yet ([update](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)).
+Since June 18, 2026 Google no longer serves personal Google sign-ins (Google AI Pro/Ultra and free Code Assist for individuals) in Gemini CLI (`This client is no longer supported for Gemini Code Assist for individuals`). Gemini CLI still works with a Gemini API key (`GEMINI_API_KEY`), Vertex AI, or a Code Assist Standard/Enterprise license. For individual Google accounts using **Antigravity CLI / IDE (`agy`)**, install the first-class native plugin with:
+
+```bash
+npx graphyloop --harness agy
+```
+
+This writes `plugin.json`, `mcp_config.json`, root-level protojson `hooks.json`, `rules/AGENTS.md` and deduplicated skills directly into `~/.gemini/config/plugins/graphyloop/` without touching your existing `GEMINI.md` or `~/.gemini/settings.json`.
 
 ## DeepSeek Harness (`dsh`) notes
 

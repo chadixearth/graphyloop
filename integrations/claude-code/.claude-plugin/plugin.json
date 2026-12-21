@@ -1,7 +1,7 @@
 {
   "name": "graphyloop",
   "version": "0.6.5",
-  "description": "GraphyLoop Workflow v3 for Claude Code: the /graphyloop:chadi-* commands, the agent squad, core workflow skills and the graphyloop MCP server (wave planner, persistent memory, secrets, preflight).",
+  "description": "GraphyLoop Workflow v4 for Claude Code: the /graphyloop:chadi-* commands, 26 worktree-aware agents, Auto-Mode-safe hooks, core workflow skills and the MCP 2026-07-28 server (wave planner, BM25 memory, secrets, preflight, bundled skills).",
   "author": {
     "name": "Richard Legaspi",
     "url": "https://github.com/chadixearth"
@@ -48,6 +48,16 @@
     "mcp-registry",
     "agentic-coding",
     "parallel-agents",
-    "context-pack"
+    "context-pack",
+    "antigravity",
+    "agy",
+    "skydive",
+    "claude-hooks",
+    "mcp-skills",
+    "spec-driven-development",
+    "bm25",
+    "llms-txt",
+    "aeo",
+    "geo"
   ]
 }

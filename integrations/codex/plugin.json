@@ -1,0 +1,12 @@
+{
+  "name": "graphyloop",
+  "version": "0.6.5",
+  "description": "GraphyLoop Workflow v4 for OpenAI Codex & Skydive: 26 TOML subagents, core Agent Skills and the MCP 2026-07-28 server.",
+  "author": {
+    "name": "Richard Legaspi",
+    "url": "https://github.com/chadixearth"
+  },
+  "homepage": "https://chadixearth.github.io/graphyloop/",
+  "repository": "https://github.com/chadixearth/graphyloop",
+  "license": "MIT"
+}

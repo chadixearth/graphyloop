@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GraphyLoop — one-command agentic workflow kit for AI coding agents</title>
-<meta name="description" content="One npx command (or Claude Code plugin / MCP Registry) wires Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Oh My Pi and DeepSeek Harness with Workflow v3, a 25-agent squad, 70 Agent Skills and MCP. MIT.">
+<title>GraphyLoop — Cross-Harness Workflow, Hooks &amp; Memory Engine for AI Coding Agents</title>
+<meta name="description" content="One npx command wires Claude Code, OpenAI Codex/Skydive, Google Antigravity (agy), Gemini CLI, Cursor, OpenCode, Oh My Pi and DeepSeek Harness with Workflow v4, deterministic hooks, BM25 memory, 70 Agent Skills and MCP 2026-07-28. Zero deps, MIT.">
 <meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://chadixearth.github.io/graphyloop/">
 <meta name="color-scheme" content="light dark">
@@ -12,41 +12,86 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GraphyLoop">
-<meta property="og:title" content="GraphyLoop — one-command agentic workflow kit for AI coding agents">
-<meta property="og:description" content="Wire Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Oh My Pi and DeepSeek Harness with Workflow v3, a 25-agent squad, parallel wave planning, persistent memory, 70 Agent Skills and an MCP server via npx, the Claude Code plugin or the MCP Registry. Zero dependencies, MIT.">
+<meta property="og:title" content="GraphyLoop — Cross-Harness Workflow, Hooks &amp; Memory Engine for AI Coding Agents">
+<meta property="og:description" content="One npx command wires Claude Code, OpenAI Codex/Skydive, Google Antigravity (agy), Gemini CLI, Cursor, OpenCode, Oh My Pi and DeepSeek Harness with Workflow v4, deterministic hooks, BM25 memory, 70 Agent Skills and MCP 2026-07-28. Zero deps, MIT.">
 <meta property="og:url" content="https://chadixearth.github.io/graphyloop/">
-<meta property="og:image" content="https://raw.githubusercontent.com/chadixearth/graphyloop/main/assets/social-preview.png">
-<meta property="og:image:alt" content="GraphyLoop social preview">
+<meta property="og:image" content="https://chadixearth.github.io/graphyloop/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GraphyLoop — cross-harness agentic workflow kit">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GraphyLoop — one-command agentic workflow kit for AI coding agents">
-<meta name="twitter:description" content="Wire Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Oh My Pi and DeepSeek Harness with Workflow v3, a 25-agent squad, parallel wave planning, persistent memory, 70 Agent Skills and an MCP server via npx, the Claude Code plugin or the MCP Registry. Zero dependencies, MIT.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/chadixearth/graphyloop/main/assets/social-preview.png">
+<meta name="twitter:title" content="GraphyLoop — Cross-Harness Workflow, Hooks &amp; Memory Engine for AI Coding Agents">
+<meta name="twitter:description" content="One npx command wires Claude Code, OpenAI Codex/Skydive, Google Antigravity (agy), Gemini CLI, Cursor, OpenCode, Oh My Pi and DeepSeek Harness with Workflow v4, deterministic hooks, BM25 memory, 70 Agent Skills and MCP 2026-07-28. Zero deps, MIT.">
+<meta name="twitter:image" content="https://chadixearth.github.io/graphyloop/assets/social-preview.png">
+<link rel="alternate" type="text/markdown" href="https://chadixearth.github.io/graphyloop/index.md" title="Markdown mirror">
 <link rel="alternate" type="text/plain" href="https://chadixearth.github.io/graphyloop/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="https://chadixearth.github.io/graphyloop/llms-full.txt" title="llms-full.txt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "GraphyLoop",
-  "description": "GraphyLoop is a one-command agentic workflow kit for AI coding agents: it wires Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Oh My Pi and DeepSeek Harness with Workflow v3, a 25-agent squad, parallel wave planning, persistent memory, 70 Agent Skills and an MCP server. Zero dependencies.",
-  "url": "https://chadixearth.github.io/graphyloop/",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "0.6.5",
-  "dateModified": "2026-10-29",
-  "license": "https://opensource.org/licenses/MIT",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "downloadUrl": "https://www.npmjs.com/package/graphyloop",
-  "codeRepository": "https://github.com/chadixearth/graphyloop",
-  "author": {
-    "@type": "Person",
-    "name": "Richard Legaspi",
-    "url": "https://github.com/chadixearth"
-  },
-  "image": "https://raw.githubusercontent.com/chadixearth/graphyloop/main/assets/social-preview.png"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://chadixearth.github.io/graphyloop/#website",
+      "name": "GraphyLoop",
+      "url": "https://chadixearth.github.io/graphyloop/",
+      "description": "Cross-harness agentic workflow kit, MCP 2026-07-28 server, deterministic hooks and persistent BM25 memory for AI coding agents."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://chadixearth.github.io/graphyloop/#software",
+      "name": "GraphyLoop",
+      "description": "One-command, zero-dependency agentic workflow kit wiring Claude Code, OpenAI Codex/Skydive, Google Antigravity, Gemini CLI, OpenCode, Cursor, Oh My Pi and DeepSeek Harness with Workflow v4, deterministic hooks, persistent BM25 memory, 70 Agent Skills and an MCP 2026-07-28 server.",
+      "url": "https://chadixearth.github.io/graphyloop/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "0.6.5",
+      "dateModified": "2026-11-02",
+      "isAccessibleForFree": true,
+      "softwareRequirements": "Node.js >= 20",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "downloadUrl": "https://www.npmjs.com/package/graphyloop",
+      "codeRepository": "https://github.com/chadixearth/graphyloop",
+      "sameAs": [
+        "https://github.com/chadixearth/graphyloop",
+        "https://www.npmjs.com/package/graphyloop",
+        "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.chadixearth/graphyloop",
+        "https://github.com/chadixearth/graphyloop/blob/main/.claude-plugin/marketplace.json"
+      ],
+      "featureList": [
+        "8 supported AI coding harnesses including Claude Code, Codex, Antigravity (agy), Gemini CLI, Cursor, OpenCode, Oh My Pi and DeepSeek Harness",
+        "Workflow v4 with measured inlineThreshold: 8, context packs, frozen contracts and proof-not-claims gates",
+        "Deterministic cross-harness lifecycle hooks (SessionStart, PreToolUse, Stop) safe under Auto Mode",
+        "MCP 2026-07-28 server with 15 tools, resources, prompts and io.modelcontextprotocol/skills bundled skills",
+        "BM25 + stemmed + file-indexed local persistent memory with supersedes decay",
+        "Skydive and live computer-use verification + steering-safe checkpoint protocol"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Richard Legaspi",
+        "url": "https://github.com/chadixearth"
+      },
+      "image": "https://chadixearth.github.io/graphyloop/assets/social-preview.png"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://chadixearth.github.io/graphyloop/#source",
+      "name": "graphyloop",
+      "codeRepository": "https://github.com/chadixearth/graphyloop",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Node.js >= 20",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "0.6.5",
+      "targetProduct": {
+        "@id": "https://chadixearth.github.io/graphyloop/#software"
+      }
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -59,15 +104,31 @@
       "name": "What is GraphyLoop?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "GraphyLoop is a one-command agentic workflow kit for AI coding agents. It installs a 25-agent squad, parallel wave planning, persistent memory and an MCP server into the harnesses you already use. It is open source (MIT) with zero runtime dependencies."
+        "text": "GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents. It wires 8 harnesses (Claude Code, OpenAI Codex/Skydive, Google Antigravity, Gemini CLI, OpenCode, Cursor/Windsurf, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server."
       }
     },
     {
       "@type": "Question",
-      "name": "What changed in Workflow v3?",
+      "name": "What changed in Workflow v4?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Workflow v3 (12 rules) raises the measured inline threshold to up to 8 known files (inlineThreshold: 8 in plan_feature), fans out only when there are 2+ independent slices of about 5+ minutes each while the driver keeps the largest or most coupled slice, tightens turn economy to ~20 turns (first edit by turn 5), adds explicit rules for goal + proof up front, isolating colliding resources (worktree, port, DB), scheduling follow-ups instead of polling, proof over claims, and review by blast radius, and adds a \"Keep the rules honest\" section on progressive disclosure, control-vs-treatment rule testing, and compaction-safe file persistence."
+        "text": "Workflow v4 adds deterministic cross-harness hooks (npx graphyloop hook for SessionStart recall, PreToolUse destructive/secret/lane-ownership guards and loop-safe Stop proof gates), first-class Google Antigravity (agy) plugin support, native Codex TOML subagents, modern Claude Code agent frontmatter (isolation: worktree, maxTurns, disallowedTools, memory: project), MCP 2026-07-28 bundled skills + resources + prompts, BM25 + stemmed + file-indexed memory with supersedes decay, and a Skydive / live computer-use verification and steering protocol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does GraphyLoop support Google Antigravity CLI (agy)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Running npx graphyloop --harness agy installs a native Antigravity plugin into ~/.gemini/config/plugins/graphyloop/ with plugin.json, mcp_config.json, root hooks.json (strict camelCase protojson), rules/AGENTS.md and deduplicated skills."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does GraphyLoop work with OpenAI Codex and Skydive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Running npx graphyloop --harness codex wires [mcp_servers.graphyloop], installs 26 native ~/.codex/agents/*.toml subagents (with read-only / workspace-write sandboxing) and 70 Agent Skills in ~/.agents/skills. Workflow v4 adds two-tier UI verification (Playwright + live Skydive computer-use), steering-safe micro-checkpoints and two-stage confirmation for irreversible UI actions."
       }
     },
     {
@@ -75,79 +136,31 @@
       "name": "Can I install GraphyLoop as a Claude Code plugin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. In Claude Code run /plugin marketplace add chadixearth/graphyloop and then /plugin install graphyloop@graphyloop. The plugin (integrations/claude-code/) installs 15 /graphyloop:chadi-* commands, 26 agents, 3 core skills (graphyloop-workflow, graphyloop-waves, swarm-memory) and the graphyloop MCP server. Use the plugin OR npx graphyloop --harness claude, not both, to avoid duplicate tools and agents."
+        "text": "Yes. Inside Claude Code run /plugin install chadixearth/graphyloop (or /plugin marketplace add chadixearth/graphyloop then /plugin install graphyloop@graphyloop). The plugin bundles 15 commands, 26 worktree-aware agents, core skills, Auto-Mode-safe hooks/hooks.json and the MCP server. Use the plugin OR npx graphyloop --harness claude, not both."
       }
     },
     {
       "@type": "Question",
-      "name": "Is GraphyLoop in the MCP Registry?",
+      "name": "Does the MCP server support MCP-bundled skills (2026-07-28)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. It is registered as io.github.chadixearth/graphyloop (defined in server.json) and runs the npm package graphyloop over stdio via npx -y graphyloop mcp. Any MCP client that resolves servers from the MCP Registry can install it by that name."
+        "text": "Yes. GraphyLoop negotiates MCP up to 2026-07-28 and declares capabilities.extensions[\"io.modelcontextprotocol/skills\"] alongside tools, resources and prompts. Clients connecting via io.github.chadixearth/graphyloop from the MCP Registry automatically discover GraphyLoop core skills, workflow prompts and live state resources."
       }
     },
     {
       "@type": "Question",
-      "name": "Does GraphyLoop follow the Agent Skills standard?",
+      "name": "How is GraphyLoop different from Superpowers, GSD or BMAD?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Every bundled skill is a directory with a SKILL.md manifest, and --harness codex and --harness cursor install all 70 bundled skills into ~/.agents/skills — the cross-tool user skills directory read by Codex and Cursor (and also recognized by GitHub Copilot / VS Code and as an alias by Gemini CLI). Untouched shipped skills are refreshed on update, your edited skills are kept, and uninstall removes untouched skills from ~/.agents/skills only when no other GraphyLoop harness using that directory (codex, cursor) stays installed."
+        "text": "Superpowers, GSD and BMAD are primarily prompt/markdown methodologies. GraphyLoop pairs a lean inline-first doctrine (<= 8 files inline, 1 parallel wave with frozen contracts) with a zero-dependency local MCP engine (0.013 ms cached reads, BM25 memory, wave dependencies, masked secret preflight) and deterministic cross-harness hooks across 8 harnesses."
       }
     },
     {
       "@type": "Question",
-      "name": "Does GraphyLoop work with Claude Code, Cursor and Gemini CLI?",
+      "name": "Is GraphyLoop free, local-only, and safe to uninstall?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. For Claude Code it registers an MCP server in ~/.claude.json, installs 26 agent files, 15 /chadi-* slash commands, skills and the workflow rule at ~/.claude/rules/graphyloop-workflow.md (or install via the Claude Code plugin instead — use one or the other, not both). For Cursor and Windsurf it adds the MCP server to ~/.cursor/mcp.json and installs the 70 bundled skills into ~/.agents/skills/ — Cursor ignores plain .md files in .cursor/rules/ and keeps global User Rules in its settings UI, so no rules file is written; the workflow loads from the graphyloop-workflow skill in ~/.agents/skills/ (and running workflow init in a project writes <project>/AGENTS.md). For Gemini CLI it adds the MCP server to ~/.gemini/settings.json, installs the commands as TOML files in ~/.gemini/commands/, and installs the bundled skills in ~/.gemini/skills/ (or reuses ~/.agents/skills/ when Codex/Cursor is present) without overwriting an existing GEMINI.md. Note: since June 18, 2026 Google no longer serves personal Google sign-ins in Gemini CLI (\"This client is no longer supported for Gemini Code Assist for individuals\"); it still works with a Gemini API key, Vertex AI, or a Code Assist Standard/Enterprise license, while Google's successor for individuals — Antigravity CLI (agy) — is not supported yet."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which other harnesses are supported?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Seven in total: OpenCode, Claude Code, Codex, Cursor, DeepSeek Harness (dsh), Oh My Pi (omp) and Gemini CLI. For Codex, GraphyLoop wires [mcp_servers.graphyloop] in ~/.codex/config.toml, 15 /prompts:chadi-* prompts, AGENTS.md, and the 70 bundled skills in ~/.agents/skills/. Anything else that speaks MCP can use the same server via npx graphyloop mcp or io.github.chadixearth/graphyloop from the MCP Registry. See docs/harnesses.md for what is written where."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is GraphyLoop free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It is MIT licensed and free to use, fork and modify. It uses the model your harness already has; GraphyLoop itself adds no subscription or usage fee."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does GraphyLoop need API keys?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The swarm, memory and MCP tools run locally with no API keys. The only optional key is DEEPSEEK_API_KEY, for letting the engine call DeepSeek directly, and nothing requires it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is it different from a plain AGENTS.md or CLAUDE.md?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A rules file is static text that one tool reads. GraphyLoop adds a live engine behind an MCP server (persistent memory, a wave planner that writes the contract and context pack, task and file-ownership tracking) and a 25-agent squad, and installs the same workflow into seven harnesses instead of one."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I uninstall GraphyLoop?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Run npx graphyloop uninstall. It removes the MCP entries it added and the agents, commands, skills and rules files that are still byte-identical to what it shipped. It removes the core in ~/.graphyloop/ once no tool uses it, and --harness <name> removes just one tool and leaves the others working. For ~/.agents/skills/, untouched copies are removed only when no Codex, Cursor or Gemini CLI install still uses them. Anything you edited, and all backups, stay."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does GraphyLoop send my data anywhere, and does it work on Windows?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It sends nothing anywhere: state and memory are plain files in \u003cproject>/.graphyloop/, the MCP server runs locally over stdio, and stored credentials are chmod 600 and never returned to the model. It works on Windows, macOS and Linux; CI runs all three on Node 20, 22 and 24, and on Windows a server-guard keeps npm run dev from hanging an agent session."
+        "text": "Yes. GraphyLoop is MIT licensed with zero runtime dependencies and no API keys required. State and memory stay local in <project>/.graphyloop/. Every config merge creates a timestamped backup, and npx graphyloop uninstall removes only byte-identical GraphyLoop files while preserving your edits and user config keys."
       }
     }
   ]
@@ -158,7 +171,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "Install GraphyLoop for your AI coding agent",
-  "description": "Wire your AI coding harness with the GraphyLoop workflow via npx, the Claude Code plugin marketplace, or the MCP Registry.",
+  "description": "Wire your AI coding harness with GraphyLoop Workflow v4 via npx, the Claude Code plugin, the Antigravity plugin, or the MCP Registry.",
   "tool": [
     {
       "@type": "HowToTool",
@@ -169,22 +182,22 @@
     {
       "@type": "HowToStep",
       "position": 1,
-      "name": "Install via npx, Claude Code plugin, or MCP Registry",
-      "text": "Run npx graphyloop in a terminal to wire every detected harness (or all seven on a fresh machine). In Claude Code you can instead run /plugin marketplace add chadixearth/graphyloop followed by /plugin install graphyloop@graphyloop (use the plugin OR npx for Claude Code, not both). MCP Registry clients can install io.github.chadixearth/graphyloop (npx -y graphyloop mcp).",
+      "name": "Install via npx, native plugin, or MCP Registry",
+      "text": "Run npx graphyloop to wire every detected harness (all 8 on a fresh machine). In Claude Code you can instead run /plugin install chadixearth/graphyloop; MCP Registry clients can install io.github.chadixearth/graphyloop.",
       "url": "https://chadixearth.github.io/graphyloop/#quick-start"
     },
     {
       "@type": "HowToStep",
       "position": 2,
-      "name": "Restart your harness",
-      "text": "Close and reopen your terminal or editor, then open a real project (not your home directory).",
+      "name": "Verify wiring with doctor",
+      "text": "Run npx graphyloop doctor and confirm the output ends with GRAPH_LOOP_DOCTOR_OK.",
       "url": "https://chadixearth.github.io/graphyloop/#quick-start"
     },
     {
       "@type": "HowToStep",
       "position": 3,
-      "name": "Start the workflow",
-      "text": "Ask your agent to run /chadi-init (or /graphyloop:chadi-init when installed via the Claude Code plugin). In Codex use /prompts:chadi-init; in Oh My Pi and Cursor ask it to run the graphyloop workflow init.",
+      "name": "Restart and initialize your project",
+      "text": "Restart your harness, open a real repository, and run /chadi-init (or let the Antigravity / Claude Code plugin load automatically).",
       "url": "https://chadixearth.github.io/graphyloop/#quick-start"
     }
   ]
@@ -200,6 +213,9 @@ a{color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:4px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
 code{background:var(--code);padding:.1em .35em;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:16px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--fg)}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-fg);padding:.5rem 1rem;z-index:10}
 .skip:focus{left:0}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -209,29 +225,35 @@ header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;ju
 nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--accent)}
-.hero{padding:56px 0 40px}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
-.lead{font-size:1.15rem;color:var(--muted);max-width:760px;margin:0 0 28px}
+.crumbs{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.hero{padding:48px 0 36px}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:1.12rem;color:var(--muted);max-width:780px;margin:0 0 24px}
 .cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cmd pre{margin:0;flex:1 1 260px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:1.1rem;overflow-x:auto}
+.cmd pre{margin:0;flex:1 1 260px;min-width:0;font-size:1.05rem}
 button.copy{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:14px 22px;cursor:pointer;min-height:48px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);font-weight:600}
 .btn:hover{border-color:var(--accent)}
 .facts{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.9rem;color:var(--muted)}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 20px;letter-spacing:-.01em}
-h3{font-size:1.08rem;margin:0 0 6px}
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:0 0 18px;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:18px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:0;padding:0;list-style:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.card p{margin:0;color:var(--muted);font-size:.96rem}
-.card .tag{font-size:.8rem;color:var(--accent);font-weight:600}
+.card h3{margin-top:0}
+.card p{margin:0 0 8px;color:var(--muted);font-size:.96rem}
+.card p:last-child{margin-bottom:0}
+.card .tag{font-size:.82rem;color:var(--accent);font-weight:600}
 ol.steps{counter-reset:s;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 58px;position:relative}
 ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center}
+ol.steps h3{margin-top:0}
 ol.steps p{margin:0;color:var(--muted);font-size:.96rem}
-.tablewrap{overflow-x:auto}
+.tablewrap{overflow-x:auto;margin:14px 0}
 table{border-collapse:collapse;width:100%;min-width:480px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--card)}
@@ -248,151 +270,126 @@ footer ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;
 <div class="wrap">
 <a class="brand" href="https://chadixearth.github.io/graphyloop/">GraphyLoop</a>
 <nav aria-label="Primary"><ul>
-<li><a href="#quick-start">Quick start</a></li>
-<li><a href="#harnesses">Harnesses</a></li>
-<li><a href="#workflow">Workflow</a></li>
-<li><a href="#features">Features</a></li>
-<li><a href="#faq">FAQ</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/workflow/">Workflow v4</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/mcp-server/">MCP Server</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/benchmarks/">Benchmarks</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/compare/">Compare</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/claude-code/">Claude Code</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/codex/">Codex</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/antigravity/">Antigravity</a></li>
 <li><a href="https://github.com/chadixearth/graphyloop">GitHub</a></li>
 </ul></nav>
 </div>
 </header>
 <main id="main">
 <div class="wrap">
+
 <div class="hero">
-<h1>The one-command agentic workflow kit for AI coding agents</h1>
-<p class="lead">GraphyLoop is a one-command agentic workflow kit for AI coding agents: it wires Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Oh My Pi and DeepSeek Harness with a 25-agent squad, parallel wave planning, persistent memory and an MCP server. Zero dependencies.</p>
+<h1>The cross-harness workflow, hooks &amp; memory engine for AI coding agents</h1>
+<p class="lead">GraphyLoop wires <strong>8 harnesses</strong> — Claude Code, OpenAI Codex &amp; Skydive, Google Antigravity (<code>agy</code>), Gemini CLI, Cursor, OpenCode, Oh My Pi and DeepSeek Harness — with Workflow v4, deterministic lifecycle hooks, BM25 persistent memory, a 25-agent squad, 70 Agent Skills and an MCP <code>2026-07-28</code> server. Zero dependencies.</p>
 <div class="cmd" id="quick-start-cmd">
 <pre><code id="cmd-text">npx graphyloop</code></pre>
 <button class="copy" id="copy-btn" type="button" hidden aria-label="Copy the install command">Copy</button>
 </div>
 <div class="btns">
-<a class="btn" href="https://github.com/chadixearth/graphyloop#readme">Read the README</a>
-<a class="btn" href="https://www.npmjs.com/package/graphyloop">npm package</a>
-<a class="btn" href="https://github.com/chadixearth/graphyloop">Star on GitHub</a>
+<a class="btn" href="https://chadixearth.github.io/graphyloop/workflow/">Read Workflow v4</a>
+<a class="btn" href="https://chadixearth.github.io/graphyloop/compare/">Compare vs Superpowers / GSD / BMAD</a>
+<a class="btn" href="https://chadixearth.github.io/graphyloop/benchmarks/">Benchmarks</a>
+<a class="btn" href="https://github.com/chadixearth/graphyloop">GitHub</a>
 </div>
 <ul class="facts" aria-label="Key facts">
-<li>7 harnesses</li><li>Claude Code plugin</li><li>MCP Registry</li><li>25-agent squad</li><li>15 MCP tools</li><li>70 Agent Skills</li><li>Zero dependencies</li><li>Node ≥ 20</li><li>MIT</li>
+<li>8 harnesses (incl. Antigravity)</li><li>Deterministic hooks</li><li>MCP 2026-07-28 skills</li><li>BM25 + file memory</li><li>25-agent squad</li><li>70 Agent Skills</li><li>Zero dependencies</li><li>Node ≥ 20 · MIT</li>
 </ul>
 </div>
 
 <section id="quick-start" aria-labelledby="h-quick">
 <h2 id="h-quick">Quick start</h2>
 <ol class="steps">
-<li><h3>1. npx (all 7 harnesses)</h3><p><code>npx graphyloop</code> wires every detected harness (or all seven on a fresh machine). Target specific ones with <code>--harness claude,omp</code> and verify with <code>npx graphyloop doctor</code> (<code>GRAPH_LOOP_DOCTOR_OK</code>).</p></li>
-<li><h3>2. Claude Code plugin</h3><p>Run <code>/plugin marketplace add chadixearth/graphyloop</code> then <code>/plugin install graphyloop@graphyloop</code> (start with <code>/graphyloop:chadi-init</code>). Use the plugin <strong>or</strong> <code>npx</code> for Claude Code, not both.</p></li>
-<li><h3>3. MCP Registry</h3><p>Install server <code>io.github.chadixearth/graphyloop</code> (runs <code>npx -y graphyloop mcp</code> over stdio). Then open a real project and run <code>/chadi-init</code> (Codex: <code>/prompts:chadi-init</code>).</p></li>
+<li><h3>1. npx (all 8 harnesses)</h3><p><code>npx graphyloop</code> wires every detected harness (or all eight on a fresh machine). Target specific ones with <code>--harness claude,codex,agy</code> and verify with <code>npx graphyloop doctor</code>.</p></li>
+<li><h3>2. Native plugins</h3><p>Claude Code: <code>/plugin install chadixearth/graphyloop</code> (bundles Auto-Mode-safe <code>hooks.json</code>, 26 worktree-aware agents, core skills &amp; MCP). Antigravity: <code>npx graphyloop --harness agy</code>.</p></li>
+<li><h3>3. MCP Registry</h3><p>Install <code>io.github.chadixearth/graphyloop</code> (runs <code>npx -y graphyloop mcp</code>). Serves 15 tools, Resources, Prompts and <code>2026-07-28</code> MCP-bundled skills over stdio.</p></li>
 </ol>
 </section>
 
 <section id="harnesses" aria-labelledby="h-harness">
-<h2 id="h-harness">Supported harnesses</h2>
+<h2 id="h-harness">Supported harnesses (8)</h2>
 <ul class="grid">
-<li class="card"><h3>OpenCode</h3><p class="tag"><code>--harness opencode</code></p><p>Plugin with <code>graphyloop_*</code> tools, 26 agents, 15 <code>/chadi-*</code> commands.</p></li>
-<li class="card"><h3>Claude Code</h3><p class="tag"><code>--harness claude</code> or plugin</p><p>MCP server, 26 agents, 15 slash commands, <code>~/.claude/rules/graphyloop-workflow.md</code> — or install via <code>/plugin install graphyloop@graphyloop</code>.</p></li>
-<li class="card"><h3>Codex</h3><p class="tag"><code>--harness codex</code></p><p>MCP server, 15 prompts (<code>/prompts:chadi-init</code>) and 70 bundled skills in <code>~/.agents/skills/</code>.</p></li>
-<li class="card"><h3>Cursor / Windsurf</h3><p class="tag"><code>--harness cursor</code></p><p>MCP server and 70 bundled skills in <code>~/.agents/skills/</code> (workflow loads from <code>graphyloop-workflow</code>; project init writes <code>AGENTS.md</code>).</p></li>
-<li class="card"><h3>DeepSeek Harness</h3><p class="tag"><code>--harness dsh</code></p><p>MCP server, 26 role prompts and the <code>graphyloop-squad</code> skill.</p></li>
-<li class="card"><h3>Oh My Pi</h3><p class="tag"><code>--harness omp</code></p><p>MCP server in <code>~/.omp/agent/mcp.json</code>, 26 squad agents and bundled skills.</p></li>
-<li class="card"><h3>Gemini CLI</h3><p class="tag"><code>--harness gemini</code></p><p>MCP server in <code>~/.gemini/settings.json</code>, <code>/chadi-*</code> TOML commands and bundled skills (requires API key, Vertex AI, or Standard/Enterprise license).</p></li>
-</ul>
-<p>Per-harness file locations and verification: <a href="https://github.com/chadixearth/graphyloop/blob/main/docs/harnesses.md">harness guide</a>.</p>
-</section>
-
-<section id="workflow" aria-labelledby="h-workflow">
-<h2 id="h-workflow">How the workflow works (Workflow v3)</h2>
-<p>Workflow v3 is harness-neutral: the same 12 rules run in every harness above.</p>
-<ol class="steps">
-<li><h3>Recall first, record last</h3><p><code>memory_search</code> before planning; <code>memory_store</code> one dense line after, including the <em>why</em> and the commit/PR it landed in.</p></li>
-<li><h3>Goal + proof up front</h3><p>State the end state, the measurable check that proves it, and the invariant it must not break (never weaken a test to make it pass).</p></li>
-<li><h3>Inline first (measured)</h3><p>Up to 8 known files in any mix of layers when mappable in one batched read pass (<code>inlineThreshold: 8</code>).</p></li>
-<li><h3>Fan out 2+ independent slices</h3><p>Only for slices of ~5+ minutes each: 1–3 lanes (max 4), strictly disjoint files; the driver keeps the largest or most coupled slice.</p></li>
-<li><h3>Context pack before dispatch</h3><p>Write <code>ctx-&lt;slug&gt;.md</code> (<code>path:line</code>, current code, pattern to copy) so lanes start editing instead of rediscovering.</p></li>
-<li><h3>Freeze the contract</h3><p><code>contract-&lt;slug&gt;.md</code> is the only cross-lane dependency.</p></li>
-<li><h3>Turn economy</h3><p>Batch reads, first edit by turn 5, done in about 20 turns (40+ = mis-sized).</p></li>
-<li><h3>Isolate what collides</h3><p>A lane that runs servers, databases or browsers gets its own worktree, port and database name.</p></li>
-<li><h3>No polling; schedule follow-ups</h3><p>Use background jobs or blocking commands; run post-deploy checks via the harness scheduler/loop (e.g. <code>/loop</code> or <code>/schedule</code>), never a sleep loop.</p></li>
-<li><h3>Proof, not claims</h3><p>Failing-before/passing-after test, real-browser screenshot for UI, same-machine before/after numbers for perf, live URL answering for deploys.</p></li>
-<li><h3>Review by blast radius</h3><p>Reviewer/security lanes only for migrations, auth/RBAC, payments, secrets, tenant boundaries, public API contracts and named central files.</p></li>
-<li><h3>Evidence-first report</h3><p>Changed / Files / Verified (command + verbatim output) / Skills / Blocked.</p></li>
-</ol>
-<p><strong>Keep the rules honest:</strong> always-loaded rules stay short while procedures live in skills loaded on demand (progressive disclosure); test guidance with control-vs-treatment runs and delete what shows no effect; don't hand-manage tokens (compaction works), but persist anything needed after compaction into files (<code>ctx-&lt;slug&gt;.md</code>, <code>contract-&lt;slug&gt;.md</code>, memory).</p>
-</section>
-
-<section id="features" aria-labelledby="h-features">
-<h2 id="h-features">Features</h2>
-<ul class="grid">
-<li class="card"><h3>Swarm orchestration</h3><p>Spawn, distribute and track agents. State lives in <code>.graphyloop/state.json</code>; no API keys.</p></li>
-<li class="card"><h3>Persistent memory</h3><p>Decisions, patterns and lessons survive restarts and context compaction.</p></li>
-<li class="card"><h3>25-agent squad</h3><p>Explorer, backend, frontend, test, security, reviewer, architect, data, devops and more.</p></li>
-<li class="card"><h3>Wave planner</h3><p><code>plan_feature</code> (<code>inlineThreshold: 8</code>) turns a request into context pack, contract, parallel builders, integration and verifiers.</p></li>
-<li class="card"><h3>Universal MCP bridge</h3><p>15 tools that work in every MCP-capable harness.</p></li>
-<li class="card"><h3>Claude Code plugin</h3><p>Marketplace install (<code>/plugin marketplace add chadixearth/graphyloop</code> + <code>/plugin install graphyloop@graphyloop</code>) with 15 commands, 26 agents, 3 core skills and MCP.</p></li>
-<li class="card"><h3>MCP Registry</h3><p>Published as <code>io.github.chadixearth/graphyloop</code> (<code>server.json</code>), running <code>npx -y graphyloop mcp</code> over stdio.</p></li>
-<li class="card"><h3>15 slash commands</h3><p><code>/chadi-init</code>, <code>/chadi-plan</code>, <code>/chadi-review</code>, <code>/chadi-deploy</code> and more.</p></li>
-<li class="card"><h3>70 Agent Skills</h3><p>Installed into <code>~/.agents/skills</code> for Codex and Cursor (and each harness's skill root). Your own skills are never overwritten.</p></li>
-<li class="card"><h3>Config safety</h3><p>Timestamped backups, no overwritten keys, idempotent re-runs, uninstall removes only byte-identical files.</p></li>
-<li class="card"><h3>Zero dependencies</h3><p>Pure Node 20+, MIT licensed, identical on Windows, macOS and Linux.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/claude-code/">Claude Code</a></h3><p class="tag"><code>--harness claude</code></p><p>GraphyLoop gives Claude Code deterministic lifecycle hooks (SessionStart, PreToolUse, Stop), 26 worktree-aware subagents with maxTurns and disallowedTools, persistent BM25 memory, and 2026-07-28 MCP-bundled skills via one plugin install or npx command.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/codex/">OpenAI Codex &amp; Skydive</a></h3><p class="tag"><code>--harness codex</code></p><p>GraphyLoop wires OpenAI Codex CLI and Desktop with [mcp_servers.graphyloop], 26 native .codex/agents/*.toml subagents (read-only vs workspace-write sandboxing), 70 Agent Skills in ~/.agents/skills, and Skydive steering-safe verification rules.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/antigravity/">Google Antigravity (agy)</a></h3><p class="tag"><code>--harness agy</code></p><p>GraphyLoop ships a first-class Google Antigravity (agy) native plugin installing plugin.json, mcp_config.json, root hooks.json (camelCase protojson SessionStart/PreToolUse/Stop), rules/AGENTS.md and skills into ~/.gemini/config/plugins/graphyloop/.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/gemini-cli/">Gemini CLI</a></h3><p class="tag"><code>--harness gemini</code></p><p>GraphyLoop wires Gemini CLI with mcpServers.graphyloop, 15 TOML slash commands, bundled skills and a native gemini-extension.json manifest while preserving any existing GEMINI.md. Individual Google accounts can switch directly to --harness agy.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/cursor/">Cursor &amp; Windsurf</a></h3><p class="tag"><code>--harness cursor</code></p><p>GraphyLoop wires Cursor and Windsurf with mcpServers.graphyloop (15 tools + MCP prompts + resources + MCP-bundled skills) and installs 70 Agent Skills into ~/.agents/skills without writing dead .md rule files.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/opencode/">OpenCode</a></h3><p class="tag"><code>--harness opencode</code></p><p>GraphyLoop integrates natively into OpenCode via plugin entries (graphyloop + server-guard), 26 specialist agents, 15 /chadi-* commands, 70 skills and zero-hang detached dev-server launching on Windows.</p></li>
+<li class="card"><h3>Oh My Pi</h3><p class="tag"><code>--harness omp</code></p><p>MCP server in <code>~/.omp/agent/mcp.json</code>, 26 squad agents (inheriting your model) and bundled skills; keeps any existing <code>AGENTS.md</code>.</p></li>
+<li class="card"><h3>DeepSeek Harness</h3><p class="tag"><code>--harness dsh</code></p><p>Home patch layer <code>cordis.patch.yml</code>, 26 role prompts, <code>graphyloop-squad</code> skill and dynamic workspace root resolution.</p></li>
 </ul>
 </section>
 
-<section id="compare" aria-labelledby="h-compare">
-<h2 id="h-compare">Harness alone vs + GraphyLoop</h2>
+<section id="why" aria-labelledby="h-why">
+<h2 id="h-why">Why GraphyLoop Workflow v4</h2>
 <div class="tablewrap">
 <table>
-<thead><tr><th scope="col">Capability</th><th scope="col">Harness alone</th><th scope="col">+ GraphyLoop</th></tr></thead>
+<thead><tr><th scope="col">Capability</th><th scope="col">Harness alone / static rules</th><th scope="col">+ GraphyLoop v4</th></tr></thead>
 <tbody>
-<tr><th scope="row">Agent collaboration</th><td>Isolated sessions</td><td>Swarm with shared memory</td></tr>
-<tr><th scope="row">Orchestration</th><td>Manual</td><td>Workflow v3: inline ≤ 8 files, context pack, frozen contract, one parallel wave</td></tr>
-<tr><th scope="row">Memory</th><td>Session-only</td><td>Persistent, searchable, survives restarts</td></tr>
-<tr><th scope="row">Multi-harness</th><td>One tool, one rules file</td><td>Same workflow in 7 harnesses</td></tr>
-<tr><th scope="row">Setup</th><td>Hand-written rules per tool</td><td><code>npx graphyloop</code>, Claude Code plugin, or MCP Registry</td></tr>
-<tr><th scope="row">Safety</th><td>—</td><td>Backup-first merges, content-matched uninstall</td></tr>
+<tr><th scope="row">Guardrails</th><td>Prompt-only suggestions the model can skip</td><td>Deterministic <code>graphyloop hook</code> (SessionStart recall, PreToolUse destructive/secret/lane guard, Stop proof gate)</td></tr>
+<tr><th scope="row">Memory</th><td>Locked inside one vendor harness</td><td>Portable local BM25 + stemmed + file-indexed memory with <code>supersedes</code> decay across all 8 harnesses</td></tr>
+<tr><th scope="row">Orchestration</th><td>Ad-hoc subagent fan-out (slow)</td><td>Measured inline-first (≤ 8 files), context pack + frozen contract, 1 parallel wave with file ownership</td></tr>
+<tr><th scope="row">MCP Surface</th><td>Tools only</td><td>MCP <code>2026-07-28</code>: 15 tools + Resources + Prompts + <code>io.modelcontextprotocol/skills</code></td></tr>
+<tr><th scope="row">Computer Use / Skydive</th><td>Unbounded UI loops</td><td>Two-tier UI proof (Playwright + live Skydive/browser), micro-checkpoints for voice steering, two-stage UI confirmation</td></tr>
+<tr><th scope="row">Performance</th><td>Per-call CLI spawn or full JSON re-parse</td><td><strong>0.013 ms</strong> cached state reads, <strong>26,062 calls/sec</strong>, <strong>8 ms</strong> Windows server-guard EOF (<a href="https://chadixearth.github.io/graphyloop/benchmarks/">reproducible benchmarks</a>)</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
+<section id="compare" aria-labelledby="h-compare">
+<h2 id="h-compare">Compare GraphyLoop with other 2026 workflows</h2>
+<ul class="grid">
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-superpowers/">GraphyLoop vs Superpowers</a></h3><p>Choose GraphyLoop if you work across multiple harnesses (Claude Code, Codex, Antigravity, Cursor, OpenCode) and want a live local MCP engine with persistent BM25 memory, wave planning and deterministic hooks. Choose Superpowers if you want a pure skill-based engineering discipline layer with minimal runtime moving parts.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-gsd/">GraphyLoop vs GSD (Get Shit Done)</a></h3><p>GraphyLoop and GSD both reject enterprise ceremony and fight context rot aggressively. GraphyLoop adds a zero-dependency local MCP server (BM25 memory, wave contracts, secret preflight) and wires 8 harnesses including Antigravity and Codex, whereas GSD focuses on ultra-fast, lean phase execution primarily for Claude Code and Codex.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-bmad/">GraphyLoop vs BMAD Method</a></h3><p>Use BMAD Method when you are starting a complex greenfield product with fuzzy requirements and want structured PM/Architect/Scrum PRD elicitation. Use GraphyLoop for day-to-day shipping on existing or multi-layer codebases where inline-first (&lt;= 8 files) speed, deterministic hooks and persistent BM25 memory outperform heavy ceremony.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-spec-kit/">GraphyLoop vs GitHub Spec Kit</a></h3><p>GitHub Spec Kit standardizes portable markdown specifications (Constitution -&gt; Specify -&gt; Plan -&gt; Tasks) with zero runtime state. GraphyLoop adds the live execution layer underneath: an MCP server for persistent BM25 memory, dependency-gated parallel wave dispatch, deterministic safety hooks, and native plugins for Claude Code, Codex and Antigravity.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/graphyloop-vs-oh-my-claudecode/">GraphyLoop vs Oh-My-ClaudeCode</a></h3><p>Choose Oh-My-ClaudeCode if you are 100% locked into Claude Code and want deep Claude-specific autonomous loops. Choose GraphyLoop if you want zero runtime dependencies, strict inline-first token/latency discipline (avoiding runaway fan-out), and one identical workflow + persistent memory across Claude Code, Codex, Antigravity, Cursor and OpenCode.</p></li>
+<li class="card"><h3><a href="https://chadixearth.github.io/graphyloop/compare/">Full 2026 Workflow Matrix</a></h3><p>Side-by-side table of GraphyLoop, Superpowers, GSD, BMAD, Spec Kit and Oh-My-ClaudeCode.</p></li>
+</ul>
+</section>
+
 <section id="faq" class="faq" aria-labelledby="h-faq">
 <h2 id="h-faq">Frequently asked questions</h2>
 <h3>What is GraphyLoop?</h3>
-<p>GraphyLoop is a one-command agentic workflow kit for AI coding agents. It installs a 25-agent squad, parallel wave planning, persistent memory and an MCP server into the harnesses you already use. It is open source (MIT) with zero runtime dependencies.</p>
-<h3>What changed in Workflow v3?</h3>
-<p>Workflow v3 (12 rules) raises the measured inline threshold to up to 8 known files (<code>inlineThreshold: 8</code> in <code>plan_feature</code>), fans out only when there are 2+ independent slices of about 5+ minutes each while the driver keeps the largest or most coupled slice, tightens turn economy to ~20 turns (first edit by turn 5), adds explicit rules for goal + proof up front, isolating colliding resources (worktree, port, DB), scheduling follow-ups instead of polling, proof over claims, and review by blast radius, and adds a "Keep the rules honest" section on progressive disclosure, control-vs-treatment rule testing, and compaction-safe file persistence.</p>
+<p>GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents. It wires 8 harnesses (Claude Code, OpenAI Codex/Skydive, Google Antigravity, Gemini CLI, OpenCode, Cursor/Windsurf, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server.</p>
+<h3>What changed in Workflow v4?</h3>
+<p>Workflow v4 adds deterministic cross-harness hooks (npx graphyloop hook for SessionStart recall, PreToolUse destructive/secret/lane-ownership guards and loop-safe Stop proof gates), first-class Google Antigravity (agy) plugin support, native Codex TOML subagents, modern Claude Code agent frontmatter (isolation: worktree, maxTurns, disallowedTools, memory: project), MCP 2026-07-28 bundled skills + resources + prompts, BM25 + stemmed + file-indexed memory with supersedes decay, and a Skydive / live computer-use verification and steering protocol.</p>
+<h3>Does GraphyLoop support Google Antigravity CLI (agy)?</h3>
+<p>Yes. Running npx graphyloop --harness agy installs a native Antigravity plugin into ~/.gemini/config/plugins/graphyloop/ with plugin.json, mcp_config.json, root hooks.json (strict camelCase protojson), rules/AGENTS.md and deduplicated skills.</p>
+<h3>How does GraphyLoop work with OpenAI Codex and Skydive?</h3>
+<p>Running npx graphyloop --harness codex wires [mcp_servers.graphyloop], installs 26 native ~/.codex/agents/*.toml subagents (with read-only / workspace-write sandboxing) and 70 Agent Skills in ~/.agents/skills. Workflow v4 adds two-tier UI verification (Playwright + live Skydive computer-use), steering-safe micro-checkpoints and two-stage confirmation for irreversible UI actions.</p>
 <h3>Can I install GraphyLoop as a Claude Code plugin?</h3>
-<p>Yes. In Claude Code run <code>/plugin marketplace add chadixearth/graphyloop</code> and then <code>/plugin install graphyloop@graphyloop</code>. The plugin (<code>integrations/claude-code/</code>) installs 15 <code>/graphyloop:chadi-*</code> commands, 26 agents, 3 core skills (<code>graphyloop-workflow</code>, <code>graphyloop-waves</code>, <code>swarm-memory</code>) and the <code>graphyloop</code> MCP server. Use the plugin OR <code>npx graphyloop --harness claude</code>, not both, to avoid duplicate tools and agents.</p>
-<h3>Is GraphyLoop in the MCP Registry?</h3>
-<p>Yes. It is registered as <code>io.github.chadixearth/graphyloop</code> (defined in <code>server.json</code>) and runs the npm package <code>graphyloop</code> over stdio via <code>npx -y graphyloop mcp</code>. Any MCP client that resolves servers from the MCP Registry can install it by that name.</p>
-<h3>Does GraphyLoop follow the Agent Skills standard?</h3>
-<p>Yes. Every bundled skill is a directory with a <code>SKILL.md</code> manifest, and <code>--harness codex</code> and <code>--harness cursor</code> install all 70 bundled skills into <code>~/.agents/skills</code> — the cross-tool user skills directory read by Codex and Cursor (and also recognized by GitHub Copilot / VS Code and as an alias by Gemini CLI). Untouched shipped skills are refreshed on update, your edited skills are kept, and uninstall removes untouched skills from <code>~/.agents/skills</code> only when no other GraphyLoop harness using that directory (<code>codex</code>, <code>cursor</code>) stays installed.</p>
-<h3>Does GraphyLoop work with Claude Code, Cursor and Gemini CLI?</h3>
-<p>Yes. For Claude Code it registers an MCP server in <code>~/.claude.json</code>, installs 26 agent files, 15 <code>/chadi-*</code> slash commands, skills and the workflow rule at <code>~/.claude/rules/graphyloop-workflow.md</code> (or install via the Claude Code plugin instead — use one or the other, not both). For Cursor and Windsurf it adds the MCP server to <code>~/.cursor/mcp.json</code> and installs the 70 bundled skills into <code>~/.agents/skills/</code> — Cursor ignores plain <code>.md</code> files in <code>.cursor/rules/</code> and keeps global User Rules in its settings UI, so no rules file is written; the workflow loads from the <code>graphyloop-workflow</code> skill in <code>~/.agents/skills/</code> (and running workflow init in a project writes <code>&lt;project&gt;/AGENTS.md</code>). For Gemini CLI it adds the MCP server to <code>~/.gemini/settings.json</code>, installs the commands as TOML files in <code>~/.gemini/commands/</code>, and installs the bundled skills in <code>~/.gemini/skills/</code> (or reuses <code>~/.agents/skills/</code> when Codex/Cursor is present) without overwriting an existing <code>GEMINI.md</code>. Note: since June 18, 2026 Google no longer serves personal Google sign-ins in Gemini CLI (<code>This client is no longer supported for Gemini Code Assist for individuals</code>); it still works with a Gemini API key, Vertex AI, or a Code Assist Standard/Enterprise license, while Google's successor for individuals — Antigravity CLI (<code>agy</code>) — is not supported yet.</p>
-<h3>Which other harnesses are supported?</h3>
-<p>Seven in total: OpenCode, Claude Code, Codex, Cursor, DeepSeek Harness (<code>dsh</code>), Oh My Pi (<code>omp</code>) and Gemini CLI. For Codex, GraphyLoop wires <code>[mcp_servers.graphyloop]</code> in <code>~/.codex/config.toml</code>, 15 <code>/prompts:chadi-*</code> prompts, <code>AGENTS.md</code>, and the 70 bundled skills in <code>~/.agents/skills/</code>. Anything else that speaks MCP can use the same server via <code>npx graphyloop mcp</code> or <code>io.github.chadixearth/graphyloop</code> from the MCP Registry. See docs/harnesses.md for what is written where.</p>
-<h3>Is GraphyLoop free?</h3>
-<p>Yes. It is MIT licensed and free to use, fork and modify. It uses the model your harness already has; GraphyLoop itself adds no subscription or usage fee.</p>
-<h3>Does GraphyLoop need API keys?</h3>
-<p>No. The swarm, memory and MCP tools run locally with no API keys. The only optional key is <code>DEEPSEEK_API_KEY</code>, for letting the engine call DeepSeek directly, and nothing requires it.</p>
-<h3>How is it different from a plain AGENTS.md or CLAUDE.md?</h3>
-<p>A rules file is static text that one tool reads. GraphyLoop adds a live engine behind an MCP server (persistent memory, a wave planner that writes the contract and context pack, task and file-ownership tracking) and a 25-agent squad, and installs the same workflow into seven harnesses instead of one.</p>
-<h3>How do I uninstall GraphyLoop?</h3>
-<p>Run <code>npx graphyloop uninstall</code>. It removes the MCP entries it added and the agents, commands, skills and rules files that are still byte-identical to what it shipped. It removes the core in <code>~/.graphyloop/</code> once no tool uses it, and <code>--harness &lt;name&gt;</code> removes just one tool and leaves the others working. For <code>~/.agents/skills/</code>, untouched copies are removed only when no Codex, Cursor or Gemini CLI install still uses them. Anything you edited, and all backups, stay.</p>
-<h3>Does GraphyLoop send my data anywhere, and does it work on Windows?</h3>
-<p>It sends nothing anywhere: state and memory are plain files in <code>&lt;project&gt;/.graphyloop/</code>, the MCP server runs locally over stdio, and stored credentials are chmod 600 and never returned to the model. It works on Windows, macOS and Linux; CI runs all three on Node 20, 22 and 24, and on Windows a server-guard keeps <code>npm run dev</code> from hanging an agent session.</p>
+<p>Yes. Inside Claude Code run /plugin install chadixearth/graphyloop (or /plugin marketplace add chadixearth/graphyloop then /plugin install graphyloop@graphyloop). The plugin bundles 15 commands, 26 worktree-aware agents, core skills, Auto-Mode-safe hooks/hooks.json and the MCP server. Use the plugin OR npx graphyloop --harness claude, not both.</p>
+<h3>Does the MCP server support MCP-bundled skills (2026-07-28)?</h3>
+<p>Yes. GraphyLoop negotiates MCP up to 2026-07-28 and declares capabilities.extensions[&quot;io.modelcontextprotocol/skills&quot;] alongside tools, resources and prompts. Clients connecting via io.github.chadixearth/graphyloop from the MCP Registry automatically discover GraphyLoop core skills, workflow prompts and live state resources.</p>
+<h3>How is GraphyLoop different from Superpowers, GSD or BMAD?</h3>
+<p>Superpowers, GSD and BMAD are primarily prompt/markdown methodologies. GraphyLoop pairs a lean inline-first doctrine (&lt;= 8 files inline, 1 parallel wave with frozen contracts) with a zero-dependency local MCP engine (0.013 ms cached reads, BM25 memory, wave dependencies, masked secret preflight) and deterministic cross-harness hooks across 8 harnesses.</p>
+<h3>Is GraphyLoop free, local-only, and safe to uninstall?</h3>
+<p>Yes. GraphyLoop is MIT licensed with zero runtime dependencies and no API keys required. State and memory stay local in &lt;project&gt;/.graphyloop/. Every config merge creates a timestamped backup, and npx graphyloop uninstall removes only byte-identical GraphyLoop files while preserving your edits and user config keys.</p>
 </section>
 </div>
 </main>
 <footer>
 <div class="wrap">
 <ul>
+<li><a href="https://chadixearth.github.io/graphyloop/">Home</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/workflow/">Workflow v4</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/benchmarks/">Benchmarks</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/compare/">Compare Workflows</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/mcp-server/">MCP Server</a></li>
 <li><a href="https://github.com/chadixearth/graphyloop">GitHub</a></li>
 <li><a href="https://www.npmjs.com/package/graphyloop">npm</a></li>
-<li><a href="https://github.com/chadixearth/graphyloop#readme">README</a></li>
-<li><a href="https://github.com/chadixearth/graphyloop/blob/main/CHANGELOG.md">Changelog</a></li>
-<li><a href="https://github.com/chadixearth/graphyloop/issues">Issues</a></li>
-<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/llms.txt">llms.txt</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/llms-full.txt">llms-full.txt</a></li>
+<li><a href="https://chadixearth.github.io/graphyloop/index.md">Markdown</a></li>
 </ul>
-<p>GraphyLoop 0.6.5 · MIT © 2026 Richard Legaspi (<a href="https://github.com/chadixearth">chadixearth</a>)</p>
+<p>GraphyLoop 0.6.5 · Updated 2026-11-02 · MIT © 2026 Richard Legaspi (<a href="https://github.com/chadixearth">chadixearth</a>)</p>
 </div>
 </footer>
 <script>

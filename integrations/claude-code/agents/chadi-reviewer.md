@@ -2,6 +2,9 @@
 name: chadi-reviewer
 description: Final code reviewer for correctness, maintainability, regressions, config validity, security gaps, missing tests, and accidental unrelated changes.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
+memory: project
 ---
 
 

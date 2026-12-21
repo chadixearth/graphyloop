@@ -139,6 +139,7 @@ test('--check detects a deliberately stale file and an orphaned file in a temp c
       { recursive: true }
     );
     cpSync(path.join(REPO_ROOT, 'agents'), path.join(tempRoot, 'agents'), { recursive: true });
+    cpSync(path.join(REPO_ROOT, 'workflow'), path.join(tempRoot, 'workflow'), { recursive: true });
     for (const skill of ['graphyloop-workflow', 'graphyloop-waves', 'swarm-memory']) {
       cpSync(
         path.join(REPO_ROOT, 'skills', skill),
@@ -199,6 +200,7 @@ test('version-stamped docs fail --check when stale or missing anchor and heal on
       'package.json',
       'config/opencode.commands.json',
       'agents',
+      'workflow',
       'skills/graphyloop-workflow',
       'skills/graphyloop-waves',
       'skills/swarm-memory',
@@ -272,4 +274,27 @@ test('version-stamped docs fail --check when stale or missing anchor and heal on
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
+});
+
+test('generated Claude Code hooks, Codex plugin, Antigravity plugin, and Gemini extension manifests are valid', () => {
+  const claudeHooks = readJson('integrations/claude-code/hooks/hooks.json');
+  assert.ok(Array.isArray(claudeHooks.hooks?.SessionStart));
+  assert.ok(Array.isArray(claudeHooks.hooks?.PreToolUse));
+  assert.ok(Array.isArray(claudeHooks.hooks?.Stop));
+
+  const codexPlugin = readJson('integrations/codex/plugin.json');
+  assert.equal(codexPlugin.name, 'graphyloop');
+  assert.ok(existsSync(path.join(REPO_ROOT, 'integrations', 'codex', 'agents', 'agent-chadi.toml')));
+
+  const agyPlugin = readJson('integrations/antigravity/plugin.json');
+  const agyHooks = readJson('integrations/antigravity/hooks.json');
+  assert.equal(agyPlugin.name, 'graphyloop');
+  assert.ok(Array.isArray(agyHooks.graphyloop?.SessionStart));
+  assert.ok(Array.isArray(agyHooks.graphyloop?.PreToolUse));
+  assert.ok(Array.isArray(agyHooks.graphyloop?.Stop));
+  assert.ok(existsSync(path.join(REPO_ROOT, 'integrations', 'antigravity', 'rules', 'AGENTS.md')));
+
+  const gemExt = readJson('integrations/gemini-cli/gemini-extension.json');
+  assert.equal(gemExt.name, 'graphyloop');
+  assert.ok(gemExt.mcpServers?.graphyloop);
 });

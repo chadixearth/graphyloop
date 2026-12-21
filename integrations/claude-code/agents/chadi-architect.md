@@ -2,6 +2,9 @@
 name: chadi-architect
 description: Architecture and integration planning subagent for medium/high-risk changes.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 30
+memory: project
 ---
 
 

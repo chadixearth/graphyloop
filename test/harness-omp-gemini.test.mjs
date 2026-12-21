@@ -356,10 +356,10 @@ test('bare graphyloop installs detected harnesses; --help still prints help', ()
   assert.match(help.out, /Usage:/)
 })
 
-test('bare graphyloop on a machine with no harnesses installs all seven', () => {
+test('bare graphyloop on a machine with no harnesses installs all eight', () => {
   const r = cli('--home', home)
   assert.equal(r.code, 0, r.out + r.err)
-  assert.match(r.out, /installing for all 7 harnesses/)
+  assert.match(r.out, /installing for all 8 harnesses/)
   for (const rel of [
     join('.config', 'opencode', 'opencode.json'),
     join('.claude.json'),
@@ -368,6 +368,7 @@ test('bare graphyloop on a machine with no harnesses installs all seven', () => 
     join('.dsh', 'cordis.patch.yml'),
     join('.omp', 'agent', 'mcp.json'),
     join('.gemini', 'settings.json'),
+    join('.gemini', 'config', 'plugins', 'graphyloop', 'mcp_config.json'),
   ]) {
     assert.ok(existsSync(join(home, rel)), `${rel} written`)
   }
@@ -402,10 +403,10 @@ test('doctor treats an entry pointing at a missing mcp-server.mjs as not wired',
   assert.match(r.out, /fix: npx -y graphyloop install --harness gemini/)
 })
 
-test('all-harness install then doctor reports 7 wired rows and DOCTOR_OK', () => {
+test('all-harness install then doctor reports 8 wired rows and DOCTOR_OK', () => {
   assert.equal(cli('install', '--harness', 'all', '--home', home).code, 0)
   const r = cli('doctor', '--home', home)
-  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini']) {
+  for (const name of ['opencode', 'claude', 'codex', 'cursor', 'dsh', 'omp', 'gemini', 'agy']) {
     assert.match(r.out, new RegExp(`\\b${name}\\s+present\\s+yes\\b`), `${name} wired:\n${r.out}`)
   }
   assert.match(r.out, /GRAPH_LOOP_DOCTOR_OK/)

@@ -156,7 +156,7 @@ try {
       break;
     case 'memory-search':
       output(engine.memorySearch({
-        query: getArg('query'), limit: getArg('limit'), type: getArg('type'),
+        query: getArg('query'), limit: getArg('limit'), type: getArg('type'), file: getArg('file'),
       }));
       break;
     case 'memory-forget':

@@ -17,15 +17,15 @@
 
 </div>
 
-GraphyLoop is a one-command agentic workflow kit for AI coding agents: it wires Claude Code, OpenCode, Codex, Cursor, Gemini CLI, Oh My Pi and DeepSeek Harness with Workflow v3 (inline-first, one parallel wave, proof before done), a 25-agent squad, persistent memory, Agent Skills and an MCP server. It also ships as a Claude Code plugin and an MCP Registry server. Zero dependencies.
+GraphyLoop is a one-command agentic workflow, deterministic hooks & persistent BM25 memory engine for AI coding agents: it wires **8 harnesses** — Claude Code, OpenAI Codex & Skydive, Google Antigravity (`agy`), Gemini CLI, OpenCode, Cursor/Windsurf, Oh My Pi and DeepSeek Harness — with Workflow v4 (inline-first ≤ 8 files, hook-enforced guardrails, one parallel wave, Skydive/computer-use verification, proof before done), a 25-agent squad, 70 Agent Skills and an MCP `2026-07-28` server (15 tools, Resources, Prompts and `io.modelcontextprotocol/skills` bundled skills). Zero dependencies.
 
-[Landing page](https://chadixearth.github.io/graphyloop/) · [npm](https://www.npmjs.com/package/graphyloop) · [Harness guide](docs/harnesses.md) · [Reference](docs/reference.md) · [llms.txt](llms.txt)
+[Landing page](https://chadixearth.github.io/graphyloop/) · [Workflow v4](https://chadixearth.github.io/graphyloop/workflow/) · [Benchmarks](https://chadixearth.github.io/graphyloop/benchmarks/) · [Compare vs Superpowers / GSD / BMAD](https://chadixearth.github.io/graphyloop/compare/) · [npm](https://www.npmjs.com/package/graphyloop) · [Harness guide](docs/harnesses.md) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt)
 
 ## Quick Start
 
-Pick one of three install channels:
+Pick one of four install channels:
 
-### 1. `npx` installer (all 7 harnesses)
+### 1. `npx` installer (all 8 harnesses)
 
 ```bash
 npx graphyloop        # a bare command installs — it wires every harness it detects
@@ -33,22 +33,29 @@ npx graphyloop        # a bare command installs — it wires every harness it de
 /chadi-init
 ```
 
-Requires Node.js ≥ 20. On a fresh machine with no harness yet, GraphyLoop wires all seven so you are ready whichever one you open first. Target specific ones with `--harness claude,omp`. Nothing is written into your workspace — everything lives in your home config (`~/.graphyloop/` plus each harness's own directory).
+Requires Node.js ≥ 20. On a fresh machine with no harness yet, GraphyLoop wires all eight so you are ready whichever one you open first. Target specific ones with `--harness claude,codex,agy`. Nothing is written into your workspace — everything lives in your home config (`~/.graphyloop/` plus each harness's own directory).
 
-### 2. Claude Code plugin marketplace
+### 2. Claude Code plugin (direct Git or marketplace)
 
 Inside Claude Code:
 
 ```text
+/plugin install chadixearth/graphyloop
+# or via marketplace:
 /plugin marketplace add chadixearth/graphyloop
 /plugin install graphyloop@graphyloop
 # then start the workflow with:
 /graphyloop:chadi-init
 ```
 
-The marketplace manifest is [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) and the plugin lives at [`integrations/claude-code/`](integrations/claude-code/) (15 `/graphyloop:chadi-*` commands, 26 agents, 3 core skills, and the `graphyloop` MCP server). **Use the plugin OR `npx graphyloop --harness claude` for Claude Code, not both** (installing both registers duplicate tools and agents).
+The marketplace manifest is [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) and the plugin lives at [`integrations/claude-code/`](integrations/claude-code/) (15 `/graphyloop:chadi-*` commands, 26 worktree-aware agents with `disallowedTools`/`maxTurns`/`memory: project`/`isolation: worktree`, Auto-Mode-safe `hooks/hooks.json`, 3 core skills, and the MCP `2026-07-28` server). **Use the plugin OR `npx graphyloop --harness claude` for Claude Code, not both** (installing both registers duplicate tools and agents).
 
-### 3. MCP Registry
+### 3. Google Antigravity (`agy`) & Codex native plugins
+
+- **Google Antigravity (`agy`):** `npx graphyloop --harness agy` installs the native plugin into `~/.gemini/config/plugins/graphyloop/` (`plugin.json`, `mcp_config.json`, root-level protojson `hooks.json`, `rules/AGENTS.md`, skills). Prebuilt bundle: [`integrations/antigravity/`](integrations/antigravity/).
+- **OpenAI Codex & Skydive:** `npx graphyloop --harness codex` installs `[mcp_servers.graphyloop]`, 26 native `~/.codex/agents/*.toml` subagents (`read-only` / `workspace-write` sandboxing), `~/.agents/skills/` and `AGENTS.md`. Prebuilt plugin bundle: [`integrations/codex/`](integrations/codex/).
+
+### 4. MCP Registry (`2026-07-28` tools + resources + prompts + bundled skills)
 
 Server name: **`io.github.chadixearth/graphyloop`** ([`server.json`](server.json)). Any MCP client that resolves from the official MCP Registry runs the `graphyloop` npm package over stdio via:
 
@@ -56,19 +63,22 @@ Server name: **`io.github.chadixearth/graphyloop`** ([`server.json`](server.json
 npx -y graphyloop mcp
 ```
 
-### Supported harnesses
+Negotiates MCP up to `2026-07-28` and exposes 15 tools, live Resources (`graphyloop://state`, `graphyloop://memory/recent`, `graphyloop://workflow`), 15 Prompts (`/chadi-*`), and dynamic `io.modelcontextprotocol/skills` bundled skills.
+
+### Supported harnesses (8)
 
 | Harness | `--harness` | Detected when | How GraphyLoop wires it | Start the workflow |
 |---|---|---|---|---|
-| **OpenCode** | `opencode` | `~/.config/opencode/` | plugin (`graphyloop_*` tools) + 26 agents + 15 `/chadi-*` commands + AGENTS.md | `/chadi-init` |
-| **Claude Code** | `claude` | `~/.claude/` or `~/.claude.json` | MCP server + 26 agents + 15 commands + `~/.claude/rules/graphyloop-workflow.md` (or install the [Claude Code plugin](integrations/claude-code/) instead) | `/chadi-init` (plugin: `/graphyloop:chadi-init`) |
-| **Codex** | `codex` | `~/.codex/` | MCP server + 15 prompts + bundled skills in `~/.agents/skills/` + AGENTS.md | `/prompts:chadi-init` |
-| **Cursor / Windsurf** | `cursor` | `~/.cursor/` | MCP server + bundled skills in `~/.agents/skills/` (workflow loads from `graphyloop-workflow` skill; project init writes `<project>/AGENTS.md`) | ask: "run the graphyloop workflow init" |
-| **DeepSeek Harness** | `dsh` | `~/.dsh/` or `$DSH_HOME` | MCP server + 26 role prompts + `graphyloop-squad` skill + AGENTS.md | load the `graphyloop-squad` skill |
-| **Oh My Pi** | `omp` | `~/.omp/` | MCP server in `~/.omp/agent/mcp.json` + 26 squad agents + skills; AGENTS.md only if you have none | ask: "run the graphyloop workflow init" |
-| **Gemini CLI** | `gemini` | `~/.gemini/` | MCP server in `~/.gemini/settings.json` + `/chadi-*` TOML commands + bundled skills in `~/.gemini/skills/`; GEMINI.md only if you have none | `/chadi-init` |
+| **Claude Code** | `claude` | `~/.claude/` or `~/.claude.json` | MCP `2026-07-28` server + 26 worktree-aware agents (`maxTurns`, `disallowedTools`, `memory: project`, `isolation: worktree`) + 15 commands + `~/.claude/rules/graphyloop-workflow.md` (or native plugin with `hooks/hooks.json`) | `/chadi-init` (plugin: `/graphyloop:chadi-init`) |
+| **OpenAI Codex & Skydive** | `codex` | `~/.codex/` | MCP server + **26 native `~/.codex/agents/*.toml` subagents** + 15 prompts + 70 Agent Skills in `~/.agents/skills/` + `AGENTS.md` | `/prompts:chadi-init` or ask for `graphyloop-workflow` |
+| **Google Antigravity** | `agy` | `~/.gemini/config/` or `~/.gemini/antigravity/` | Native plugin in `~/.gemini/config/plugins/graphyloop/` (`plugin.json`, `mcp_config.json`, root protojson `hooks.json`, `rules/AGENTS.md`, skills) | restart `agy` / IDE — plugin loads automatically |
+| **Gemini CLI** | `gemini` | `~/.gemini/` | MCP server in `~/.gemini/settings.json` + `/chadi-*` TOML commands + skills + [`gemini-extension.json`](integrations/gemini-cli/gemini-extension.json); `GEMINI.md` only if absent | `/chadi-init` |
+| **Cursor / Windsurf** | `cursor` | `~/.cursor/` | MCP server (with 15 MCP Prompts + bundled skills) + 70 Agent Skills in `~/.agents/skills/` | ask: "run the graphyloop workflow init" |
+| **OpenCode** | `opencode` | `~/.config/opencode/` | Native plugin (`graphyloop_*` tools + Windows `server-guard`) + 26 agents + 15 `/chadi-*` commands + `AGENTS.md` | `/chadi-init` |
+| **Oh My Pi** | `omp` | `~/.omp/` | MCP server in `~/.omp/agent/mcp.json` + 26 squad agents + skills; `AGENTS.md` only if absent | ask: "run the graphyloop workflow init" |
+| **DeepSeek Harness** | `dsh` | `~/.dsh/` or `$DSH_HOME` | MCP server in `cordis.patch.yml` + 26 role prompts + `graphyloop-squad` skill + `AGENTS.md` | load the `graphyloop-squad` skill |
 
-Per-harness file locations, verification, dsh notes, and the Gemini CLI sign-in change (personal Google sign-ins stopped working on June 18, 2026; an API key still works): [docs/harnesses.md](docs/harnesses.md).
+Per-harness guides: [Claude Code](https://chadixearth.github.io/graphyloop/claude-code/) · [Codex & Skydive](https://chadixearth.github.io/graphyloop/codex/) · [Antigravity](https://chadixearth.github.io/graphyloop/antigravity/) · [Gemini CLI](https://chadixearth.github.io/graphyloop/gemini-cli/) · [Cursor](https://chadixearth.github.io/graphyloop/cursor/) · [OpenCode](https://chadixearth.github.io/graphyloop/opencode/) · [Full harness table](docs/harnesses.md).
 
 ### Setup with any AI assistant (copy-paste)
 
@@ -107,7 +117,7 @@ Do not ask permission for reversible steps — proceed. Stop only for: Node < 20
 
 ## How the workflow works
 
-**Workflow v3** is harness-neutral: the same 12 rules run in OpenCode, Claude Code, Codex, Cursor, Windsurf, DeepSeek Harness, Oh My Pi and Gemini CLI.
+**Workflow v4** is harness-neutral and hook-enforced: the same 12 rules run across Claude Code, OpenAI Codex & Skydive, Google Antigravity (`agy`), Gemini CLI, OpenCode, Cursor, Windsurf, DeepSeek Harness and Oh My Pi.
 
 ```mermaid
 flowchart LR
@@ -259,19 +269,20 @@ codex mcp list          # look for: graphyloop ... enabled
 
 ```
 npx graphyloop                      # same as: install — wires every detected harness
-npx graphyloop install [--harness opencode|claude|codex|cursor|dsh|omp|gemini|all]   # comma list ok: --harness claude,omp
+npx graphyloop install [--harness opencode|claude|codex|cursor|dsh|omp|gemini|agy|all]   # comma list ok: --harness claude,agy
                        [--force] [--skip-agents] [--skip-workflow]
                        [--no-config-merge] [--config-dir DIR] [--graphyloop-dir DIR]
 npx graphyloop update [--check]     # refresh an existing install in place
 npx graphyloop doctor               # per harness: present / wired / fix: — ends GRAPH_LOOP_DOCTOR_OK
 npx graphyloop status [--json]      # swarm status via the graphyloop engine
 npx graphyloop uninstall            # remove only what graphyloop added
-npx graphyloop mcp                  # run the MCP server directly (stdio)
+npx graphyloop mcp                  # run the MCP 2026-07-28 server directly (stdio)
+npx graphyloop hook <event> [--harness claude|agy|gemini|codex]  # deterministic lifecycle hook
 ```
 
 | Flag | Meaning |
 |---|---|
-| `--harness` | `opencode` / `claude` / `codex` / `cursor` / `dsh` / `omp` / `gemini` / `all`, or a comma list — default: every detected harness (all seven on a fresh machine) |
+| `--harness` | `opencode` / `claude` / `codex` / `cursor` / `dsh` / `omp` / `gemini` / `agy` / `all`, or a comma list — default: every detected harness (all eight on a fresh machine) |
 | `--home DIR` | Install into a different home directory (testing, containers). Also wins over `$DSH_HOME`, so a sandboxed run cannot reach a real harness home |
 | `--force` | Overwrite existing graphyloop files (previous copies backed up as `*.bak-<timestamp>`) |
 | `--check` | `update` only: report version/file drift and exit without writing. `install` has no dry-run — `install --check` / `--dry-run` exit 1; preview with `graphyloop doctor` |

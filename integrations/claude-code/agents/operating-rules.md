@@ -2,6 +2,7 @@
 name: operating-rules
 description: Universal guardrails for all agents. A per-project operating-rules file (for example `.opencode/agents/operating-rules.md`) overrides with project-specific facts.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, Task
+maxTurns: 25
 ---
 
 

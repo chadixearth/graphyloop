@@ -2,6 +2,8 @@
 name: chadi-council
 description: Dedicated decision council subagent. Four voices (Architect, Skeptic, Pragmatist, Critic) deliberate ambiguous decisions internally. Uses graphyloop memory results, when the driver passes them, for consistency across sessions.
 tools: Read, Grep, Glob, WebFetch, Task
+disallowedTools: Write, Edit
+maxTurns: 25
 ---
 
 
