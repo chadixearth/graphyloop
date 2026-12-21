@@ -4,7 +4,7 @@
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.6.5) | Superpowers |
+| Dimension | GraphyLoop (0.7.0) | Superpowers |
 |---|---|---|
 | Architecture | Live local MCP server + deterministic hooks + Agent Skills + plugins | Skill-driven prompt methodology (SKILL.md collection) |
 | Supported harnesses | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Primarily Claude Code, Codex, Cursor, OpenCode via skills |

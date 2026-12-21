@@ -4,7 +4,7 @@
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.6.5) | Oh-My-ClaudeCode |
+| Dimension | GraphyLoop (0.7.0) | Oh-My-ClaudeCode |
 |---|---|---|
 | Harness lock-in | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Built specifically for Claude Code |
 | Fan-out philosophy | Measured restraint: inline <= 8 files; fan out only for 2+ slices >= 5 min (max 4 lanes) | Aggressive multi-agent delegation & autonomous execution loops |

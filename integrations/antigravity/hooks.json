@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "npx -y graphyloop@0.6.5 hook session-start --harness agy",
+        "command": "npx -y graphyloop@0.7.0 hook session-start --harness agy",
         "timeout": 10
       }
     ],
@@ -13,7 +13,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y graphyloop@0.6.5 hook pre-tool-use --harness agy",
+            "command": "npx -y graphyloop@0.7.0 hook pre-tool-use --harness agy",
             "timeout": 10
           }
         ]
@@ -22,7 +22,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "npx -y graphyloop@0.6.5 hook stop --harness agy",
+        "command": "npx -y graphyloop@0.7.0 hook stop --harness agy",
         "timeout": 10
       }
     ]

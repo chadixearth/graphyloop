@@ -4,7 +4,7 @@
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.6.5) | GitHub Spec Kit |
+| Dimension | GraphyLoop (0.7.0) | GitHub Spec Kit |
 |---|---|---|
 | Workflow model | Measured inline-first (<= 8 files) or 1 parallel wave with ctx pack + frozen contract | Linear SDD pipeline: Constitution -> Specify -> Plan -> Tasks -> Implement |
 | Live state & enforcement | Local MCP engine enforces wave dependsOn, file ownership, secrets preflight, hooks | Static markdown checklists checked into the repo |
