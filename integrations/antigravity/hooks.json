@@ -1,29 +1,32 @@
 {
-  "graphyloop": {
+  "graphyloop-context": {
     "SessionStart": [
       {
         "type": "command",
-        "command": "npx -y graphyloop@0.7.0 hook session-start --harness agy",
+        "command": "node ./hooks/hooks.mjs session-start --harness agy",
         "timeout": 10
       }
     ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/hooks.mjs stop --harness agy",
+        "timeout": 10
+      }
+    ]
+  },
+  "graphyloop-guard": {
+    "enabled": false,
     "PreToolUse": [
       {
         "matcher": "run_command|write_file|edit_file|replace_file_content|multi_replace_file_content",
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y graphyloop@0.7.0 hook pre-tool-use --harness agy",
+            "command": "node ./hooks/hooks.mjs pre-tool-use --harness agy",
             "timeout": 10
           }
         ]
-      }
-    ],
-    "Stop": [
-      {
-        "type": "command",
-        "command": "npx -y graphyloop@0.7.0 hook stop --harness agy",
-        "timeout": 10
       }
     ]
   }

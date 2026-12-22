@@ -140,6 +140,7 @@ test('--check detects a deliberately stale file and an orphaned file in a temp c
     );
     cpSync(path.join(REPO_ROOT, 'agents'), path.join(tempRoot, 'agents'), { recursive: true });
     cpSync(path.join(REPO_ROOT, 'workflow'), path.join(tempRoot, 'workflow'), { recursive: true });
+    cpSync(path.join(REPO_ROOT, 'lib', 'hooks.mjs'), path.join(tempRoot, 'lib', 'hooks.mjs'), { recursive: true });
     for (const skill of ['graphyloop-workflow', 'graphyloop-waves', 'swarm-memory']) {
       cpSync(
         path.join(REPO_ROOT, 'skills', skill),
@@ -201,6 +202,7 @@ test('version-stamped docs fail --check when stale or missing anchor and heal on
       'config/opencode.commands.json',
       'agents',
       'workflow',
+      'lib/hooks.mjs',
       'skills/graphyloop-workflow',
       'skills/graphyloop-waves',
       'skills/swarm-memory',
@@ -281,6 +283,8 @@ test('generated Claude Code hooks, Codex plugin, Antigravity plugin, and Gemini 
   assert.ok(Array.isArray(claudeHooks.hooks?.SessionStart));
   assert.ok(Array.isArray(claudeHooks.hooks?.PreToolUse));
   assert.ok(Array.isArray(claudeHooks.hooks?.Stop));
+  assert.ok(existsSync(path.join(REPO_ROOT, 'integrations', 'claude-code', 'hooks', 'hooks.mjs')));
+  assert.ok(!JSON.stringify(claudeHooks).includes('npx -y'), 'Claude plugin hooks must run local bundled hooks.mjs, not slow npx');
 
   const codexPlugin = readJson('integrations/codex/plugin.json');
   assert.equal(codexPlugin.name, 'graphyloop');
@@ -289,9 +293,12 @@ test('generated Claude Code hooks, Codex plugin, Antigravity plugin, and Gemini 
   const agyPlugin = readJson('integrations/antigravity/plugin.json');
   const agyHooks = readJson('integrations/antigravity/hooks.json');
   assert.equal(agyPlugin.name, 'graphyloop');
-  assert.ok(Array.isArray(agyHooks.graphyloop?.SessionStart));
-  assert.ok(Array.isArray(agyHooks.graphyloop?.PreToolUse));
-  assert.ok(Array.isArray(agyHooks.graphyloop?.Stop));
+  assert.ok(Array.isArray(agyHooks['graphyloop-context']?.SessionStart));
+  assert.ok(Array.isArray(agyHooks['graphyloop-context']?.Stop));
+  assert.equal(agyHooks['graphyloop-guard']?.enabled, false);
+  assert.ok(Array.isArray(agyHooks['graphyloop-guard']?.PreToolUse));
+  assert.ok(existsSync(path.join(REPO_ROOT, 'integrations', 'antigravity', 'hooks', 'hooks.mjs')));
+  assert.ok(!JSON.stringify(agyHooks).includes('npx -y'), 'Antigravity plugin hooks must run local bundled hooks.mjs, not slow npx');
   assert.ok(existsSync(path.join(REPO_ROOT, 'integrations', 'antigravity', 'rules', 'AGENTS.md')));
 
   const gemExt = readJson('integrations/gemini-cli/gemini-extension.json');

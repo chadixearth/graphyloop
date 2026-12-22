@@ -65,9 +65,10 @@ test('install --harness agy writes native plugin with root hooks.json, mcp_confi
   assert.ok(existsSync(path.join(pluginDir, 'skills', 'graphyloop-workflow', 'SKILL.md')));
 
   const hooks = JSON.parse(readFileSync(path.join(pluginDir, 'hooks.json'), 'utf8'));
-  assert.ok(Array.isArray(hooks.graphyloop.SessionStart));
-  assert.ok(Array.isArray(hooks.graphyloop.PreToolUse));
-  assert.ok(Array.isArray(hooks.graphyloop.Stop));
+  assert.ok(Array.isArray(hooks['graphyloop-context'].SessionStart));
+  assert.ok(Array.isArray(hooks['graphyloop-context'].Stop));
+  assert.equal(hooks['graphyloop-guard'].enabled, false, 'PreToolUse guard ships opt-in so unrelated projects are never blocked');
+  assert.ok(Array.isArray(hooks['graphyloop-guard'].PreToolUse));
 
   const doc = cli('doctor', '--home', home);
   assert.equal(doc.code, 0);

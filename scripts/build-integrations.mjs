@@ -177,9 +177,17 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
   };
   expected.set('integrations/claude-code/.mcp.json', jsonText(mcpJson));
 
-  // 4b. Plugin hooks: integrations/claude-code/hooks/hooks.json.
-  // Plugin-scoped hooks stay trusted under Claude Code Auto Mode (Dec 2026) and
-  // never auto-approve — safe actions return `{}` so user policy stays intact.
+  // 4b. Plugin hooks: integrations/claude-code/hooks/hooks.json + bundled
+  // zero-dep hooks.mjs (runs locally via node in ~15 ms with zero network/npx
+  // latency, never auto-approves under Claude Code Auto Mode).
+  const hooksSrcPath = path.join(repoRoot, 'lib', 'hooks.mjs');
+  const hasHooksSrc = existsSync(hooksSrcPath);
+  if (hasHooksSrc) {
+    expected.set('integrations/claude-code/hooks/hooks.mjs', normalizeLf(readFileSync(hooksSrcPath, 'utf8')));
+  }
+  const claudeHookCmd = hasHooksSrc
+    ? 'node "${CLAUDE_PLUGIN_ROOT}/hooks/hooks.mjs"'
+    : `npx -y graphyloop@${version} hook`;
   const claudeHooksJson = {
     description: 'GraphyLoop Workflow v4 deterministic hooks: SessionStart recall, PreToolUse destructive/secret/lane-ownership guard, loop-safe Stop proof gate.',
     hooks: {
@@ -188,7 +196,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
           hooks: [
             {
               type: 'command',
-              command: `npx -y graphyloop@${version} hook session-start --harness claude`,
+              command: `${claudeHookCmd} session-start --harness claude`,
               timeout: 10,
             },
           ],
@@ -200,7 +208,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
           hooks: [
             {
               type: 'command',
-              command: `npx -y graphyloop@${version} hook pre-tool-use --harness claude`,
+              command: `${claudeHookCmd} pre-tool-use --harness claude`,
               timeout: 10,
             },
           ],
@@ -211,7 +219,7 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
           hooks: [
             {
               type: 'command',
-              command: `npx -y graphyloop@${version} hook stop --harness claude`,
+              command: `${claudeHookCmd} stop --harness claude`,
               timeout: 10,
             },
           ],
@@ -343,21 +351,28 @@ export function computeExpectedFiles(repoRoot = REPO_ROOT) {
     license: pkg.license || 'MIT',
   }));
   expected.set('integrations/antigravity/mcp_config.json', jsonText(mcpJson));
+  if (hasHooksSrc) {
+    expected.set('integrations/antigravity/hooks/hooks.mjs', normalizeLf(readFileSync(hooksSrcPath, 'utf8')));
+  }
+  const agyHookCmd = hasHooksSrc ? 'node ./hooks/hooks.mjs' : `npx -y graphyloop@${version} hook`;
   expected.set('integrations/antigravity/hooks.json', jsonText({
-    graphyloop: {
+    'graphyloop-context': {
       SessionStart: [
-        { type: 'command', command: `npx -y graphyloop@${version} hook session-start --harness agy`, timeout: 10 },
+        { type: 'command', command: `${agyHookCmd} session-start --harness agy`, timeout: 10 },
       ],
+      Stop: [
+        { type: 'command', command: `${agyHookCmd} stop --harness agy`, timeout: 10 },
+      ],
+    },
+    'graphyloop-guard': {
+      enabled: false,
       PreToolUse: [
         {
           matcher: 'run_command|write_file|edit_file|replace_file_content|multi_replace_file_content',
           hooks: [
-            { type: 'command', command: `npx -y graphyloop@${version} hook pre-tool-use --harness agy`, timeout: 10 },
+            { type: 'command', command: `${agyHookCmd} pre-tool-use --harness agy`, timeout: 10 },
           ],
         },
-      ],
-      Stop: [
-        { type: 'command', command: `npx -y graphyloop@${version} hook stop --harness agy`, timeout: 10 },
       ],
     },
   }));

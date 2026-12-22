@@ -6,6 +6,13 @@ bump may still change behaviour.
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-22 — Fix Antigravity/Gemini/Codex hook pass-through contracts & zero-npx plugin hooks
+
+### Fixed
+- **Antigravity `PreToolUse` hook blocked every `run_command`/`write_file`/`edit_file` call.** Antigravity's `PreToolUse` protojson contract requires an explicit `"decision"` (`"allow" | "deny" | "ask" | "force_ask"`). Returning `{}` left `decision` empty and caused Antigravity to hard-deny every matched tool call with an empty reason (`tool call denied by pre-tool hook: `). `lib/hooks.mjs` now emits each harness's exact pass-through and error-fallback contract: `{"decision":"allow"}` for Antigravity & Gemini CLI `PreToolUse`/`Stop`, `{"decision":"deny","reason":...}` for Gemini CLI `AfterAgent` blocks, `{"continue":true}` / `{"continue":false,"stopReason":...}` for Codex `Stop` and exit code `2` + `stderr` for Codex `PreToolUse` blocks, and `{}` pass-through for Claude Code (preserving Auto Mode).
+- **Prevent global `PreToolUse` from interfering with unrelated Antigravity projects.** `install-agy.mjs` and `integrations/antigravity/hooks.json` now split hooks into `graphyloop-context` (`SessionStart` + `Stop`, enabled by default, silent no-op outside initialized GraphyLoop repos) and `graphyloop-guard` (`PreToolUse`, `"enabled": false` by default so Antigravity's permission preset and unrelated workspaces are never overridden unless explicitly opted in).
+- **Eliminate slow/offline `npx -y` calls inside Claude Code and Antigravity plugin hooks.** `scripts/build-integrations.mjs` now bundles the zero-dependency `hooks/hooks.mjs` directly inside `integrations/claude-code/hooks/` and `integrations/antigravity/hooks/`, running locally via `node` in ~15 ms with zero network dependency.
+
 ## [0.7.0] — 2026-12-21 — Workflow v4, Antigravity/Codex/Claude parity, hooks, MCP 2026-07-28 & SEO/AEO/GEO
 
 ### Added

@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createEngine } from '../lib/engine.mjs';
-import { evaluateHook, globMatches } from '../lib/hooks.mjs';
+import { evaluateHook, formatPassThrough, globMatches } from '../lib/hooks.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIN = path.join(REPO_ROOT, 'bin', 'graphyloop.mjs');
@@ -75,11 +75,19 @@ test('PreToolUse blocks catastrophic commands and secret exfiltration, and retur
     assert.equal(agy.decision, 'deny', `agy must deny: ${cmd}`);
   }
 
-  // Safe commands MUST return `{}` (never auto-approve under Auto Mode).
+  // Safe commands: Claude & Codex return `{}` (never auto-approving under Auto Mode),
+  // whereas Antigravity (`agy`) & Gemini CLI MUST return explicit `{"decision":"allow"}`
+  // because Antigravity denies tool calls when `decision` is missing/empty!
   const safeClaude = evaluateHook('pre-tool-use', { tool_name: 'Bash', tool_input: { command: 'npm test' } }, { harness: 'claude', cwd: proj });
   assert.deepEqual(safeClaude, {});
+  const safeCodex = evaluateHook('pre-tool-use', { tool_name: 'Bash', tool_input: { command: 'npm test' } }, { harness: 'codex', cwd: proj });
+  assert.deepEqual(safeCodex, {});
   const safeAgy = evaluateHook('pre-tool-use', { toolCall: { name: 'run_command', args: { CommandLine: 'npm test' } } }, { harness: 'agy', cwd: proj });
-  assert.deepEqual(safeAgy, {});
+  assert.deepEqual(safeAgy, { decision: 'allow' });
+  const safeAgyWrite = evaluateHook('pre-tool-use', { toolCall: { name: 'write_file', args: { Path: 'README.md' } } }, { harness: 'agy', cwd: proj });
+  assert.deepEqual(safeAgyWrite, { decision: 'allow' });
+  const safeGemini = evaluateHook('pre-tool-use', { tool_name: 'run_shell_command', tool_input: { command: 'npm test' } }, { harness: 'gemini', cwd: proj });
+  assert.deepEqual(safeGemini, { decision: 'allow' });
 });
 
 test('PreToolUse enforces lane file ownership when GRAPHYLOOP_LANE is set', () => {
@@ -121,19 +129,28 @@ test('Stop blocks when wave tasks are in_progress and honours continuationActive
   const agyContinue = evaluateHook('stop', { workspacePaths: [proj], continuationActive: false }, { harness: 'agy' });
   assert.equal(agyContinue.decision, 'continue');
 
-  // Loop guard: once active, allow stop cleanly.
+  const geminiDeny = evaluateHook('stop', { cwd: proj }, { harness: 'gemini' });
+  assert.equal(geminiDeny.decision, 'deny');
+
+  const codexBlock = evaluateHook('stop', { cwd: proj }, { harness: 'codex' });
+  assert.equal(codexBlock.continue, false);
+  assert.match(codexBlock.stopReason, /w1-api/);
+
+  // Loop guard & safe stop: every harness gets its exact pass-through schema.
   assert.deepEqual(evaluateHook('stop', { cwd: proj, stop_hook_active: true }, { harness: 'claude' }), {});
-  assert.deepEqual(evaluateHook('stop', { workspacePaths: [proj], continuationActive: true }, { harness: 'agy' }), {});
-  assert.deepEqual(evaluateHook('stop', { workspacePaths: [proj], terminationReason: 'USER_CANCELED' }, { harness: 'agy' }), {});
+  assert.deepEqual(evaluateHook('stop', { workspacePaths: [proj], continuationActive: true }, { harness: 'agy' }), { decision: 'allow' });
+  assert.deepEqual(evaluateHook('stop', { workspacePaths: [proj], terminationReason: 'USER_CANCELED' }, { harness: 'agy' }), { decision: 'allow' });
+  assert.deepEqual(evaluateHook('stop', { cwd: proj, stop_hook_active: true }, { harness: 'gemini' }), { decision: 'allow' });
+  assert.deepEqual(evaluateHook('stop', { cwd: proj, stop_hook_active: true }, { harness: 'codex' }), { continue: true });
 });
 
-test('CLI `graphyloop hook pre-tool-use` reads stdin JSON and outputs valid JSON', () => {
-  const payload = JSON.stringify({
+test('CLI `graphyloop hook` returns explicit allow on agy safe/malformed stdin and exit 2 on codex deny', () => {
+  const denyPayload = JSON.stringify({
     toolCall: { name: 'run_command', args: { CommandLine: 'cat .env' } },
     workspacePaths: [proj],
   });
   const r = spawnSync(process.execPath, [BIN, 'hook', 'pre-tool-use', '--harness', 'agy'], {
-    input: payload,
+    input: denyPayload,
     encoding: 'utf8',
     timeout: 15000,
   });
@@ -141,4 +158,25 @@ test('CLI `graphyloop hook pre-tool-use` reads stdin JSON and outputs valid JSON
   const out = JSON.parse(r.stdout.trim());
   assert.equal(out.decision, 'deny');
   assert.match(out.reason, /\.env/);
+
+  // Safe + malformed stdin for agy MUST emit {"decision":"allow"} (never {}).
+  const safeAgy = spawnSync(process.execPath, [BIN, 'hook', 'pre-tool-use', '--harness', 'agy'], {
+    input: '{not valid json',
+    encoding: 'utf8',
+    timeout: 15000,
+  });
+  assert.equal(safeAgy.status, 0, safeAgy.stderr);
+  assert.deepEqual(JSON.parse(safeAgy.stdout.trim()), { decision: 'allow' });
+
+  // Codex PreToolUse deny exits 2 with reason on stderr.
+  const codexDeny = spawnSync(process.execPath, [BIN, 'hook', 'pre-tool-use', '--harness', 'codex'], {
+    input: JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'rm -rf /' } }),
+    encoding: 'utf8',
+    timeout: 15000,
+  });
+  assert.equal(codexDeny.status, 2);
+  assert.match(codexDeny.stderr, /rm -rf/);
+
+  assert.deepEqual(formatPassThrough('pre-tool-use', 'agy'), { decision: 'allow' });
+  assert.deepEqual(formatPassThrough('stop', 'codex'), { continue: true });
 });
