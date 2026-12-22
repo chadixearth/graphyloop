@@ -1,6 +1,6 @@
 {
   "name": "graphyloop",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "mcpName": "io.github.chadixearth/graphyloop",
   "description": "Cross-harness workflow, hooks & BM25 memory engine: wires Claude Code, Codex/Skydive, Antigravity (agy), Gemini CLI, Cursor, OpenCode, OMP & DSH with Workflow v4, 25 agents, 70 Agent Skills & MCP 2026-07-28. Zero deps.",
   "type": "module",

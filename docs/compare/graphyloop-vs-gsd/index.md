@@ -4,7 +4,7 @@
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | GSD (Get Shit Done) |
+| Dimension | GraphyLoop (0.7.1) | GSD (Get Shit Done) |
 |---|---|---|
 | Core philosophy | Inline-first (<= 8 files), 1 parallel wave with frozen contracts, proof before done | Anti-ceremony phase-driven shipping with fresh subagent contexts |
 | Context rot strategy | Context packs (ctx-<slug>.md), frozen contracts, BM25 persistent memory + SessionStart hook | Small phase files + clean context resets per execution plan |

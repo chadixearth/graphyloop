@@ -2,7 +2,7 @@
 
 > GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents: it wires 8 harnesses (Claude Code, OpenAI Codex & Skydive, Google Antigravity, Gemini CLI, Cursor/Windsurf, OpenCode, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server.
 
-Facts: version 0.7.0 · 8 harnesses (incl. Google Antigravity agy) · deterministic hooks · Claude Code, Codex, Antigravity & Gemini integrations · MCP Registry `io.github.chadixearth/graphyloop` (2026-07-28 bundled skills, resources, prompts) · 25-agent squad · 15 slash commands · 15 MCP tools · 70 bundled Agent Skills · zero runtime dependencies · Node.js >= 20 · MIT.
+Facts: version 0.7.1 · 8 harnesses (incl. Google Antigravity agy) · deterministic hooks · Claude Code, Codex, Antigravity & Gemini integrations · MCP Registry `io.github.chadixearth/graphyloop` (2026-07-28 bundled skills, resources, prompts) · 25-agent squad · 15 slash commands · 15 MCP tools · 70 bundled Agent Skills · zero runtime dependencies · Node.js >= 20 · MIT.
 
 ## Full Single-Fetch Bundle
 

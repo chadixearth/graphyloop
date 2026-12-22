@@ -1,10 +1,10 @@
-# GraphyLoop 0.7.0 — Complete Documentation Bundle (llms-full.txt)
+# GraphyLoop 0.7.1 — Complete Documentation Bundle (llms-full.txt)
 
-> Single-fetch Markdown bundle for AI coding agents, LLMs and answer engines. Generated from GraphyLoop 0.7.0 (2026-12-22).
+> Single-fetch Markdown bundle for AI coding agents, LLMs and answer engines. Generated from GraphyLoop 0.7.1 (2026-12-22).
 
 ---
 
-# GraphyLoop (0.7.0)
+# GraphyLoop (0.7.1)
 
 > GraphyLoop is a one-command, zero-dependency agentic workflow kit for AI coding agents: it wires 8 harnesses (Claude Code, OpenAI Codex & Skydive, Google Antigravity, Gemini CLI, Cursor/Windsurf, OpenCode, Oh My Pi and DeepSeek Harness) with Workflow v4, deterministic lifecycle hooks, persistent BM25 memory, a 25-agent squad, 70 Agent Skills and an MCP 2026-07-28 server.
 
@@ -318,7 +318,7 @@ On Windows, starting npm run dev inside an agent shell leaks the stdout pipe han
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | Superpowers |
+| Dimension | GraphyLoop (0.7.1) | Superpowers |
 |---|---|---|
 | Architecture | Live local MCP server + deterministic hooks + Agent Skills + plugins | Skill-driven prompt methodology (SKILL.md collection) |
 | Supported harnesses | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Primarily Claude Code, Codex, Cursor, OpenCode via skills |
@@ -351,7 +351,7 @@ Yes. GraphyLoop never overwrites existing user skills or rules files, and its MC
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | GSD (Get Shit Done) |
+| Dimension | GraphyLoop (0.7.1) | GSD (Get Shit Done) |
 |---|---|---|
 | Core philosophy | Inline-first (<= 8 files), 1 parallel wave with frozen contracts, proof before done | Anti-ceremony phase-driven shipping with fresh subagent contexts |
 | Context rot strategy | Context packs (ctx-<slug>.md), frozen contracts, BM25 persistent memory + SessionStart hook | Small phase files + clean context resets per execution plan |
@@ -383,7 +383,7 @@ Yes. GraphyLoop never overwrites existing user skills or rules files, and its MC
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | BMAD Method |
+| Dimension | GraphyLoop (0.7.1) | BMAD Method |
 |---|---|---|
 | Primary focus | Execution discipline: inline-first (<= 8 files), contract-first parallel waves, proof-not-claims | Full agile team simulation: Analyst, PM, Architect, Scrum Master, Dev, QA |
 | Overhead on small tasks | Near zero (edits <= 8 known files run inline without spawning lanes) | High ceremony if applied to small bugfixes or refactors |
@@ -414,7 +414,7 @@ Yes. GraphyLoop never overwrites existing user skills or rules files, and its MC
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | GitHub Spec Kit |
+| Dimension | GraphyLoop (0.7.1) | GitHub Spec Kit |
 |---|---|---|
 | Workflow model | Measured inline-first (<= 8 files) or 1 parallel wave with ctx pack + frozen contract | Linear SDD pipeline: Constitution -> Specify -> Plan -> Tasks -> Implement |
 | Live state & enforcement | Local MCP engine enforces wave dependsOn, file ownership, secrets preflight, hooks | Static markdown checklists checked into the repo |
@@ -443,7 +443,7 @@ Yes. GraphyLoop never overwrites existing user skills or rules files, and its MC
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | Oh-My-ClaudeCode |
+| Dimension | GraphyLoop (0.7.1) | Oh-My-ClaudeCode |
 |---|---|---|
 | Harness lock-in | 8 harnesses (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode, OMP, DSH) | Built specifically for Claude Code |
 | Fan-out philosophy | Measured restraint: inline <= 8 files; fan out only for 2+ slices >= 5 min (max 4 lanes) | Aggressive multi-agent delegation & autonomous execution loops |

@@ -6,7 +6,7 @@ GraphyLoop ships as a native Claude Code plugin providing:
 - **26 worktree-aware agent definitions** (`agent-chadi` driver + 25 specialist lanes with `tools`, `disallowedTools`, `maxTurns`, `memory: project`, `isolation: worktree`)
 - **Deterministic hooks** (`hooks/hooks.json`: `SessionStart`, `PreToolUse`, `Stop` — Auto-Mode safe)
 - **3 core skills** (`graphyloop-workflow`, `graphyloop-waves`, `swarm-memory`)
-- **MCP 2026-07-28 server** (`graphyloop` via `npx -y graphyloop@0.7.0 mcp` — 15 tools, Resources, Prompts, MCP-bundled skills)
+- **MCP 2026-07-28 server** (`graphyloop` via `npx -y graphyloop@0.7.1 mcp` — 15 tools, Resources, Prompts, MCP-bundled skills)
 
 ## Install
 

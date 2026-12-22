@@ -4,7 +4,7 @@
 
 ## Side-by-side comparison
 
-| Dimension | GraphyLoop (0.7.0) | BMAD Method |
+| Dimension | GraphyLoop (0.7.1) | BMAD Method |
 |---|---|---|
 | Primary focus | Execution discipline: inline-first (<= 8 files), contract-first parallel waves, proof-not-claims | Full agile team simulation: Analyst, PM, Architect, Scrum Master, Dev, QA |
 | Overhead on small tasks | Near zero (edits <= 8 known files run inline without spawning lanes) | High ceremony if applied to small bugfixes or refactors |

@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "graphyloop@0.7.0",
+        "graphyloop@0.7.1",
         "mcp"
       ]
     }
